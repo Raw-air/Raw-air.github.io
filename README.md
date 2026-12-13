@@ -6,11 +6,10 @@
 
 | 檔案 | 放什麼 |
 |---|---|
-| `index.html` | 所有文字 |
-| `site.css` | 外觀 |
-| `site.js` | 捲動、目錄、放大看、LINE 按鈕 |
-| `paper.js`、`fold-worker.js` | 紙張攤平 |
-| `img/` | 圖片。`b-` 開頭是「原本」，`-m` 結尾是手機版 |
+| `index.html` | 首頁文字 |
+| `main.css`、`main.js` | 首頁外觀與操作，作品順序在 `main.js` 最上面 |
+| `works/` | 每件作品各一個資料夾，可以單獨打開 |
+| `img/open`、`img/openm` | 開場照片，電腦版與手機版 |
 | `og.jpg` | 分享到社群的預覽圖 |
 
 推到 `main` 後約 1 分鐘生效。

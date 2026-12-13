@@ -2,197 +2,80 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RAW AIR｜做過的系統、網站和 App</title>
-<meta name="description" content="接案做系統、網站和 App。作品都寫清楚原本怎樣、後來怎樣。">
-<meta name="theme-color" content="#0b6b4d">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAW AIR 網站與系統製作</title>
+<meta name="description" content="官網、網購、訂位、預約、後台系統。七件作品都能直接打開來用。">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RAW AIR｜一團亂交給我們，攤平還你">
-<meta property="og:description" content="接案做系統、網站和 App。作品都寫清楚原本怎樣、後來怎樣。">
+<meta property="og:title" content="RAW AIR 網站與系統製作">
+<meta property="og:description" content="七件作品，都能直接打開來用。">
 <meta property="og:image" content="https://raw-air.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;900&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;900&display=swap"></noscript>
-<link rel="stylesheet" href="site.css">
-<link rel="modulepreload" href="paper.js">
-<link rel="preload" as="image" href="img/b-hero.webp">
-<link rel="preload" as="image" href="img/hero.webp">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
-<script type="module" src="site.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;600&display=swap">
+<link rel="stylesheet" href="main.css">
+<link rel="preload" as="image" href="img/open/00.webp" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/openm/00.webp" media="(max-aspect-ratio:1/1)">
 </head>
 <body>
-<a class="skip" href="#fruit">跳到作品</a>
-<canvas id="paper" aria-hidden="true"></canvas>
-
+<a class="skip" href="#works">跳到作品</a>
 <header class="top">
   <a class="brand" href="#top">RAW AIR</a>
-  <nav aria-label="主選單">
-    <a href="#fruit">作品</a>
-    <a href="#how">怎麼合作</a>
-    <a class="btn" href="#ask">說說你的狀況</a>
-  </nav>
+  <nav aria-label="主選單"><a href="#works">作品</a><a href="#cases">客戶案例</a><a href="#how">合作方式</a><a class="pill" href="#ask">開始討論</a></nav>
 </header>
 
 <main>
-<section class="hero" id="top" style="--bg:#0b6b4d;--ink:#fff">
-  <div class="bg"></div>
-  <div class="stage">
-    <div class="txt">
-      <h1>一團亂<br>交給我們，<br>攤平還你。</h1>
-      <p class="lead">我們做系統、網站<wbr>和 App。<wbr>下面每一件，<wbr>都寫清楚<wbr>原本怎樣、<wbr>後來怎樣。</p>
-    </div>
-    <div class="sheet index" data-sheet="hero" data-ar="0.86" data-seed="3">
-      <nav aria-label="作品目錄">
-        <p>做過的作品，後來怎樣</p>
-        <ol>
-          <li><a href="#fruit"><i style="background:#b4145a"></i><b>果商進銷系統</b><span>實際使用中</span></a></li>
-          <li><a href="#rent"><i style="background:#f5b81c"></i><b>租屋網站</b><span>已上線，中英雙語</span></a></li>
-          <li><a href="#ios"><i style="background:#1f4fd6"></i><b>App 修復</b><span>已修正並交付</span></a></li>
-          <li><a href="#codudo"><i style="background:#b4bec3"></i><b>codudo 建站平台</b><span>免費方案開放中</span></a></li>
-          <li><a href="#game"><i style="background:#ff93a6"></i><b>加密貨幣金融戰爭</b><span>Google Play 上架</span></a></li>
-        </ol>
-      </nav>
-    </div>
+<section class="open" id="top">
+  <div class="pin">
+    <canvas aria-hidden="true"></canvas>
+    <picture class="first"><source media="(max-aspect-ratio:1/1)" srcset="img/openm/00.webp"><img src="img/open/00.webp" alt="一台微微打開的筆電，螢幕的光從縫裡透出來" fetchpriority="high"></picture>
+    <div class="say"><h1>網站，做到好。</h1><p>官網、網購、訂位、後台系統。<wbr><span>從設計到上線，一次做完。</span></p></div>
   </div>
 </section>
 
-<section class="case" id="fruit" style="--bg:#b4145a;--ink:#fff">
-  <div class="bg"></div>
-  <div class="stage">
-    <div class="txt">
-      <h2>果商進銷系統</h2>
-      <p class="kind">客戶委託，<wbr>實際使用中</p>
-      <dl>
-        <div class="was"><dt>原本</dt><dd>進貨、出貨、<wbr>籃子和請款，<wbr>分散在<wbr>手寫單和 Excel，<wbr>每週<wbr>重新彙整。</dd></div>
-        <div class="now"><dt>後來</dt><dd>果農、員工、老闆<wbr>各用自己的手機，<wbr>記同一本帳。</dd></div>
-      </dl>
-      <p class="fact">三種身分<wbr>各看各的範圍，<wbr>後台 16 頁，<wbr>員工畫面有<wbr>中文、<wbr>印尼文、<wbr>越南文。</p>
-      <p class="go"><a href="https://fruit-ledger-demo.guoshang-notify.workers.dev/" target="_blank" rel="noopener">自己點點看示範版</a></p>
-    </div>
-    <div class="sheets">
-      <button class="sheet" type="button" data-sheet="fruit" style="--ar:1.6" data-ar="1.6" data-ar-m="1.3333" data-seed="11"><picture><source media="(max-width:820px)" srcset="img/fruit-m.webp"><img src="img/fruit.webp" width="2000" height="1250" alt="果商系統的老闆總覽畫面：本月賺賠、收入去向、近四週進貨和售出。示範資料。"></picture></button>
-      <button class="sheet phone" type="button" data-sheet="fruit-phone" style="--ar:0.462" data-ar="0.462" data-seed="5" data-lag=".16"><img src="img/fruit-phone.webp" width="900" height="1948" alt="果農手機畫面：選品名、填今天交貨的件數。示範資料。" loading="lazy"></button>
-      <p class="note">畫面為示範資料，金額都是虛構的。</p>
-    </div>
+<section class="works" id="works" aria-label="作品"></section>
+
+<section class="cases" id="cases">
+  <header><h2>做過的案子。</h2></header>
+  <div class="lead">
+    <figure><img src="img/case-fruit.webp" width="2400" height="1500" loading="lazy" alt="手機上是果商進銷系統的交貨畫面"></figure>
+    <div><h3>果商進銷系統</h3><p>進貨、出貨、<wbr>籃子和請款，<wbr>原本分散在<wbr>手寫單和 Excel，<wbr>每週重新彙整。<wbr>現在果農、員工、<wbr>老闆<wbr>各用自己的手機，<wbr>記同一本帳。</p><p class="go"><a href="https://fruit-ledger-demo.guoshang-notify.workers.dev/" target="_blank" rel="noopener">打開示範版</a></p></div>
   </div>
+  <dl>
+    <div><dt>租屋代管網站</dt><dd>中英雙語，<wbr>房源用手機就能改。<wbr>2026 年 12 月上線。</dd></div>
+    <div><dt>錄影類 App 修復</dt><dd>原本做不出新版，<wbr>錄影後相機可能變黑。<wbr>找出原因、<wbr>改好程式，<wbr>已交付。</dd></div>
+    <div><dt>codudo 建站平台</dt><dd>自有產品。<wbr>用說的就能<wbr>開始做網站，<wbr>免費方案已開放。<a href="https://codudo.com/" target="_blank" rel="noopener">打開 codudo</a></dd></div>
+    <div><dt>加密貨幣金融戰爭</dt><dd>自有產品。<wbr>三到五分鐘一場的<wbr>卡牌對戰，<wbr>已在 Google Play 上架。</dd></div>
+  </dl>
 </section>
 
-<section class="case" id="rent" style="--bg:#f5b81c;--ink:#1c1503">
-  <div class="bg"></div>
-  <div class="stage">
-    <div class="txt">
-      <h2>租屋代管網站</h2>
-      <p class="kind">客戶委託</p>
-      <dl>
-        <div class="was"><dt>原本</dt><dd>要對學生、<wbr>境外生和房東<wbr>說明服務，<wbr>也要能<wbr>自己更新房源。</dd></div>
-        <div class="now"><dt>後來</dt><dd>中英雙語網站上線，<wbr>房源用手機就能改。</dd></div>
-      </dl>
-      <p class="fact">四種房型<wbr>可以篩選，<wbr>十題常見問題<wbr>先答好。<wbr><span style="white-space:nowrap">2026 年 12 月上線。</span></p>
-    </div>
-    <div class="sheets"><button class="sheet" type="button" data-sheet="rent" style="--ar:1.6" data-ar="1.6" data-ar-m="1.3333" data-seed="23"><picture><source media="(max-width:820px)" srcset="img/rent-m.webp"><img src="img/rent.webp" width="2000" height="1250" alt="租屋代管網站首頁，中英文標題和一把掛著紅色小房子的鑰匙。店名與校名已更換。" loading="lazy"></picture></button><p class="note">店名與校名已更換。</p></div>
-  </div>
+<section class="how" id="how">
+  <h2>先看到設計，<br>再決定要不要做。</h2>
+  <ol>
+    <li><h3>聊</h3><p>說你要什麼就好，<wbr>不用懂技術。</p></li>
+    <li><h3>看設計</h3><p>先把畫面做出來，<wbr>一起看<wbr>哪裡要改。</p></li>
+    <li><h3>報價，開工</h3><p>範圍確認了<wbr>才報價，<wbr>才開工。</p></li>
+    <li><h3>交件</h3><p>完整試用過<wbr>再付尾款，<wbr>付清後<wbr>原始碼給你。</p></li>
+  </ol>
 </section>
 
-<section class="case" id="ios" style="--bg:#1f4fd6;--ink:#fff">
-  <div class="bg"></div>
-  <div class="stage">
-    <div class="txt">
-      <h2>錄影類 App 修復</h2>
-      <p class="kind">客戶委託，不公開名稱</p>
-      <dl>
-        <div class="was"><dt>原本</dt><dd>做不出新版。<wbr>錄影後<wbr>相機可能變黑，<wbr>要整個<wbr>關掉重開。</dd></div>
-        <div class="now"><dt>後來</dt><dd>找出原因、<wbr>改好程式，<wbr>確認新版<wbr>做得出來後交付。</dd></div>
-      </dl>
-      <p class="fact">四種<wbr>相機中斷情況<wbr>都有對應處理，<wbr>最後五次<wbr>新版製作檢查<wbr>全部通過。<wbr>實機測試<wbr>由客戶進行。</p>
-    </div>
-    <div class="sheets"><button class="sheet" type="button" data-sheet="ios" style="--ar:1.6" data-ar="1.6" data-ar-m="1.3333" data-seed="47"><picture><source media="(max-width:820px)" srcset="img/ios-m.webp"><img src="img/ios.webp" width="2000" height="1250" alt="修正項目表：新版製作、相機中斷、訂閱商品、最低系統版本、收檔安全檢查，五項都打勾。" loading="lazy"></picture></button></div>
-  </div>
-</section>
-
-<section class="case" id="codudo" style="--bg:#b4bec3;--ink:#0d0f10">
-  <div class="bg"></div>
-  <div class="stage">
-    <div class="txt">
-      <h2>codudo 建站平台</h2>
-      <p class="kind">自有產品</p>
-      <dl>
-        <div class="was"><dt>原本</dt><dd>小店想要<wbr>一個網站，<wbr>得先弄懂<wbr>網域、<wbr>主機<wbr>和一堆後台。</dd></div>
-        <div class="now"><dt>後來</dt><dd>用說的<wbr>就能開始做，<wbr>邊看邊改。</dd></div>
-      </dl>
-      <p class="fact">免費方案已開放，<wbr>可以做<wbr>三個網站。<wbr>付費方案<wbr>還沒開放。</p>
-      <p class="go"><a href="https://codudo.com/" target="_blank" rel="noopener">打開 codudo</a></p>
-    </div>
-    <div class="sheets"><button class="sheet" type="button" data-sheet="codudo" style="--ar:1.6" data-ar="1.6" data-ar-m="1.3333" data-seed="59"><picture><source media="(max-width:820px)" srcset="img/codudo-m.webp"><img src="img/codudo.webp" width="2000" height="1250" alt="codudo 首頁：黑底白墨，直書標題「一墨成行」，中間一格輸入框。" loading="lazy"></picture></button></div>
-  </div>
-</section>
-
-<section class="case" id="game" style="--bg:#ff93a6;--ink:#2b0310">
-  <div class="bg"></div>
-  <div class="stage">
-    <div class="txt">
-      <h2>加密貨幣<wbr>金融戰爭</h2>
-      <p class="kind">自有產品，手機遊戲</p>
-      <dl>
-        <div class="was"><dt>原本</dt><dd>K 線、<wbr>槓桿、<wbr>爆倉，<wbr>新手看了<wbr>就想關掉。</dd></div>
-        <div class="now"><dt>後來</dt><dd>三到五分鐘一場的<wbr>卡牌對戰，<wbr>已在 <span>Google Play</span> 上架。</dd></div>
-      </dl>
-      <p class="fact">300 多張卡牌、<wbr>五種語言。<wbr>行情是模擬的，<wbr>不含<wbr>真實加密貨幣，<wbr>也不是<wbr>投資建議。</p>
-    </div>
-    <div class="sheets"><button class="sheet" type="button" data-sheet="game" style="--ar:1.7778" data-ar="1.7778" data-ar-m="1.3333" data-seed="71"><picture><source media="(max-width:820px)" srcset="img/game-m.webp"><img src="img/game.webp" width="1920" height="1080" alt="遊戲對戰畫面：K 線圖上跳出「莊家爆倉！」，下方是手牌。" loading="lazy"></picture></button></div>
-  </div>
-</section>
-
-<section class="more" style="--bg:#fff;--ink:#101314">
-  <div class="bg"></div>
-  <div class="wrap">
-    <h2>還有這些</h2>
-    <table>
-      <thead><tr><th scope="col">做了什麼</th><th scope="col">原本</th><th scope="col">後來</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">遊戲啟動器<small>自有產品</small></th><td>每次更新要重抓約 170 MB</td><td>只補有變的部分，<wbr>最近一次<wbr><span style="white-space:nowrap">約 0.5 MB</span></td></tr>
-        <tr><th scope="row">靜墨雲端<small>自用工具</small></th><td>檔案一分享出去就很難控管</td><td>每個連結都要密碼，<wbr>時間到自動失效</td></tr>
-        <tr><th scope="row">遊戲官網<small>自有產品</small></th><td>一般官網只有介紹</td><td>打開網頁就能先玩 90 秒</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="how" id="how" style="--bg:#fff;--ink:#101314">
-  <div class="bg"></div>
-  <div class="wrap">
-    <h2>先看到，再決定</h2>
-    <ol>
-      <li><b>聊</b><p>用自己的話<wbr>講就好，<wbr>不用懂技術。</p></li>
-      <li><b>畫</b><p>先把畫面<wbr>畫出來，<wbr>一起看<wbr>哪裡要改。</p></li>
-      <li><b>做</b><p>範圍確認了<wbr>才報價、<wbr>才開工。</p></li>
-      <li><b>交</b><p>先完整試用<wbr>再付尾款，<wbr>付清後<wbr>原始碼給你。</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="ask" id="ask" style="--bg:#0b6b4d;--ink:#fff">
-  <div class="bg"></div>
-  <div class="stage">
-    <div class="txt">
-      <h2>換你那一團。</h2>
-      <p class="lead">寫一句<wbr>你現在最煩的事，<wbr>貼到 LINE <wbr>給我們。</p>
-      <p class="id">LINE ID <b>16225113</b></p>
-    </div>
-    <form class="sheet blank" data-sheet="blank" style="--ar:1.35" data-ar="1.35" data-ar-m="0.95" data-seed="83">
-      <label for="msg">我現在最煩的是</label>
-      <textarea id="msg" rows="4" maxlength="300" placeholder="庫存每個月都對不起來"></textarea>
-      <button class="btn" type="submit">複製並打開 LINE</button>
-      <p role="status" aria-live="polite"></p>
-    </form>
-  </div>
+<section class="ask" id="ask">
+  <h2>你想做什麼？</h2>
+  <form>
+    <div class="kinds" role="group" aria-label="要做的東西"></div>
+    <label for="more">說說你的狀況</label>
+    <textarea id="more" rows="3" maxlength="600" placeholder="例如：我開餐廳，想讓客人自己訂位。"></textarea>
+    <div class="send"><button class="pill" type="submit">複製，然後打開 LINE</button><p>LINE ID <b>16225113</b></p></div>
+    <p class="ok" role="status"></p>
+  </form>
 </section>
 </main>
+<footer><p>RAW AIR</p><p>作品中的品牌、商品與人物皆為虛構。</p></footer>
 
-<footer style="--bg:#0b6b4d;--ink:#fff"><p>RAW AIR</p><p>手寫的「原本」<wbr>是示意。<wbr>果商系統<wbr>用的是示範資料，<wbr>App 修復那張<wbr>是為這一頁<wbr>整理的項目表。</p></footer>
-
-<dialog id="zoom" aria-label="放大看"><form method="dialog"><button class="btn">關閉</button></form><img alt=""></dialog>
+<dialog class="view" aria-label="作品">
+  <div class="bar"><button class="back" type="button">關閉</button><p><b></b><span></span></p><button class="next" type="button">下一件</button><button class="pill same" type="button">我想做這種</button></div>
+  <div class="room"><iframe title="作品" allow="autoplay"></iframe></div>
+</dialog>
+<script type="module" src="main.js"></script>
 </body>
 </html>

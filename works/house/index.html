@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>止水｜水邊的四戶清水模住宅</title>
+<meta name="description" content="止水是一棟兩層樓的清水模住宅，四戶，每一戶都面水。看一天的光線、四戶的平面，並預約賞屋。">
+<meta name="theme-color" content="#0f1824">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1824'/%3E%3Cpath d='M5 11h22v4H5z' fill='%23dfe5e9'/%3E%3Cpath d='M7 18h18v3H7z' fill='%23dfe5e9' opacity='.45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500&family=Chiron+Sung+HK:wght@300&family=Hanken+Grotesk:wght@300;400&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#top" aria-label="止水，回到最上面">止水</a>
+  <nav aria-label="主要">
+    <a href="#light">光線</a>
+    <a href="#wall">牆面</a>
+    <a href="#plan">平面</a>
+  </nav>
+  <a class="go" href="#visit">預約賞屋</a>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-m.webp" width="1000" height="1780">
+      <img src="img/hero.webp" width="2400" height="1500" alt="天剛暗的水邊，一棟兩層樓的清水模住宅亮著燈，倒影落在靜止的水面上" fetchpriority="high">
+    </picture>
+    <div class="hero-t">
+      <h1 id="name">止水</h1>
+      <p><span>水邊的清水模住宅，</span><span>兩層樓，四戶。</span></p>
+    </div>
+  </section>
+
+  <section class="light" id="light" aria-labelledby="light-h">
+    <div class="sky" id="sky">
+      <img class="on" data-t="dawn" src="img/t-dawn.webp" width="2000" height="1250" alt="">
+      <img data-t="noon" data-src="img/t-noon.webp" width="2000" height="1250" alt="">
+      <img data-t="dim" data-src="img/t-dim.webp" width="2000" height="1250" alt="">
+      <img data-t="dusk" data-src="img/t-dusk.webp" width="2000" height="1250" alt="">
+      <img data-t="night" data-src="img/t-night.webp" width="2000" height="1250" alt="">
+    </div>
+    <div class="clock">
+      <div class="clock-h">
+        <h2 id="light-h">同一面水，<wbr>一天的光。</h2>
+        <output id="now" for="hour"><b>05:40</b><span>清晨</span></output>
+      </div>
+      <div class="rail">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+        <input type="range" id="hour" min="340" max="1170" step="1" value="340" aria-label="一天中的時間" aria-valuetext="清晨 5 點 40 分">
+      </div>
+      <div class="stops" id="stops" role="group" aria-label="跳到某個時刻">
+        <button type="button" data-m="340">清晨</button>
+        <button type="button" data-m="720">正午</button>
+        <button type="button" data-m="1065">黃昏</button>
+        <button type="button" data-m="1170">入夜</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall-s" id="wall" aria-labelledby="wall-h">
+    <figure><img src="img/wall.webp" width="2000" height="1250" loading="lazy" alt="清水模牆角近拍：模板接縫、螺栓孔，樹影落在牆上"></figure>
+    <div class="wall-t">
+      <h2 id="wall-h">拆掉模板，<wbr>就是完成的牆。</h2>
+      <p>不上漆，不貼磚。<wbr>接縫和螺栓孔的位置，<wbr>灌漿之前就畫好了。</p>
+      <dl>
+        <div><dt>模板</dt><dd>180 × 95<i>公分</i></dd></div>
+        <div><dt>孔距</dt><dd>60<i>公分</i></dd></div>
+        <div><dt>外牆厚</dt><dd>25<i>公分</i></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="plan-h">
+    <div class="plan-top">
+      <h2 id="plan-h">四戶，都面水。</h2>
+      <div class="elev" id="elev"></div>
+    </div>
+    <div class="plan-main">
+      <div class="info" id="info" aria-live="polite">
+        <h3 id="u-name"></h3>
+        <p class="area"><b id="u-ping">0.0</b><span>坪</span></p>
+        <p class="lay" id="u-lay"></p>
+        <p class="say" id="u-say"></p>
+        <table><caption class="vh">各空間坪數</caption><tbody id="u-rooms"></tbody><tfoot id="u-foot"></tfoot></table>
+        <a class="btn" id="u-go" href="#visit">約看這一戶</a>
+      </div>
+      <div class="sheet"><svg id="sheet" role="img" aria-labelledby="sheet-t"><title id="sheet-t">平面圖</title><g id="sheet-g"></g></svg></div>
+    </div>
+  </section>
+
+  <section class="room" aria-labelledby="room-h">
+    <figure><img src="img/room.webp" width="2000" height="1250" loading="lazy" alt="從客廳望出去，窗外是水面、對岸的樹林和遠山"></figure>
+    <h2 id="room-h">坐下來，<wbr>先看到水，<wbr>再看到山。</h2>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="visit-pic" id="vpic" aria-hidden="true"></div>
+    <div class="visit-in">
+      <form id="form" novalidate>
+        <h2 id="visit-h">選一個時刻來看。</h2>
+        <fieldset class="f-date">
+          <legend>日期</legend>
+          <div class="cal" id="cal"></div>
+          <p class="err" id="e-date" role="alert"></p>
+        </fieldset>
+        <fieldset class="f-slot">
+          <legend>時段</legend>
+          <div class="slots" id="slots"></div>
+          <p class="err" id="e-slot" role="alert"></p>
+        </fieldset>
+        <div class="two">
+          <div class="field">
+            <label for="unit">想看哪一戶</label>
+            <div class="sel"><select id="unit" name="unit"></select></div>
+          </div>
+          <div class="field">
+            <span class="lb" id="ppl-l">人數</span>
+            <div class="step" role="group" aria-labelledby="ppl-l">
+              <button type="button" id="minus" aria-label="少一位"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+              <output id="ppl">2</output>
+              <button type="button" id="plus" aria-label="多一位"><svg viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="who">稱呼</label>
+            <input id="who" name="who" type="text" autocomplete="name" maxlength="20" aria-describedby="e-who">
+            <p class="err" id="e-who" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="tel">手機</label>
+            <input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" aria-describedby="e-tel">
+            <p class="err" id="e-tel" role="alert"></p>
+          </div>
+        </div>
+        <button class="btn solid" type="submit">確定預約</button>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1">
+        <h2 id="d-h"></h2>
+        <p class="d-when"><b id="d-date"></b><span id="d-time"></span></p>
+        <dl id="d-list"></dl>
+        <p class="d-note" id="d-note"></p>
+        <div class="d-act">
+          <button class="btn solid" type="button" id="d-ics">加到行事曆</button>
+          <button class="btn" type="button" id="d-edit">改時間</button>
+          <button class="txt" type="button" id="d-cancel">取消預約</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <a class="mark" href="#top" aria-label="回到最上面">止水</a>
+  <p>賞屋採預約制，週一休息。</p>
+  <p>坪數為室內面積，依牆心計算，不含平台與陽台。</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
