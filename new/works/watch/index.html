@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衡時｜手上鍊正裝錶</title>
+<meta name="description" content="衡時三八，直徑三十八公釐的手上鍊正裝錶。選好錶盤和錶帶，約時間到店裡試戴。">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0f'/%3E%3Cpath d='M5 12h22v2.6H5z' fill='%23eceae6'/%3E%3Ccircle cx='16' cy='21' r='2.8' fill='%23eceae6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@108,300..500&family=Chiron+Hei+HK:wght@300..500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#choose">跳到選錶</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="衡時，回到最上面">
+    <svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 2h26v2.4H0z"/><circle cx="13" cy="11" r="2.6"/></svg><span>衡時</span>
+  </a>
+  <nav aria-label="主選單">
+    <a href="#choose">選錶</a>
+    <a href="#movement">機芯</a>
+    <a href="#visit">預約試戴</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-hero">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="cover-m.webp" width="1000" height="1780">
+      <img src="cover.webp" width="2400" height="1500" alt="衡時三八，深藍錶盤配黑色小牛皮錶帶" fetchpriority="high">
+    </picture>
+    <div class="hero-text">
+      <h1 id="h-hero">不快，不慢。</h1>
+      <p>衡時三八，手上鍊正裝錶。</p>
+      <a class="btn" href="#choose">選錶盤和錶帶</a>
+    </div>
+  </section>
+
+  <section class="light" id="dial" aria-labelledby="h-dial">
+    <div class="light-pin">
+      <div class="light-img" role="img" aria-label="深藍錶盤近照，放射刷紋從中心往外散開">
+        <img src="img/sun-1.webp" width="1800" height="1125" alt="" loading="lazy">
+        <img src="img/sun-2.webp" width="1800" height="1125" alt="" loading="lazy">
+        <img src="img/sun-3.webp" width="1800" height="1125" alt="" loading="lazy">
+        <img src="img/sun-4.webp" width="1800" height="1125" alt="" loading="lazy">
+        <img src="img/sun-5.webp" width="1800" height="1125" alt="" loading="lazy">
+      </div>
+      <div class="note">
+        <h2 id="h-dial">從中心，<br>一路刷到盤邊。</h2>
+        <p>錶盤先刷出放射細紋，再上色。時標是一顆一顆鑲上去的，中間留一道稜線。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="thin" aria-labelledby="h-thin">
+    <div class="thin-img"><img src="img/crown.webp" width="2000" height="1250" alt="錶冠與錶殼側面，錶圈拋光、側邊橫向刷紋" loading="lazy"></div>
+    <div class="note">
+      <h2 id="h-thin">厚八點四公釐</h2>
+      <p>收得進襯衫袖口。錶冠上滿一次，走三天。</p>
+    </div>
+  </section>
+
+  <section class="choose" id="choose" aria-labelledby="h-choose">
+    <div class="stage" id="stage"></div>
+    <form class="panel" id="picker" autocomplete="off">
+      <h2 id="h-choose">選你的那一支</h2>
+      <fieldset>
+        <legend>錶盤<output id="dialName">深藍</output></legend>
+        <div class="opts" id="dialOpts"></div>
+      </fieldset>
+      <fieldset>
+        <legend>錶帶<output id="strapName">黑色小牛皮</output></legend>
+        <div class="opts" id="strapOpts"></div>
+      </fieldset>
+      <div class="sum">
+        <p class="price" aria-live="polite"><span>NT$</span><b id="price">62,800</b></p>
+        <a class="btn" href="#visit">預約試戴這一支</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="movement" id="movement" aria-labelledby="h-move">
+    <div class="move-img"><img src="img/movement.webp" width="2000" height="1250" alt="底蓋裡的機芯：擺輪、擒縱輪、刷紋橋板與紅寶石軸承" loading="lazy"></div>
+    <div class="note">
+      <h2 id="h-move">背面也想給你看</h2>
+      <p>橋板的邊都磨成斜面。擺輪每小時來回兩萬一千六百次，隔著藍寶石底蓋看得一清二楚。</p>
+    </div>
+  </section>
+
+  <section class="spec" aria-label="規格">
+    <dl>
+      <div><dt>錶徑</dt><dd><b>38</b> 公釐</dd></div>
+      <div><dt>厚度</dt><dd><b>8.4</b> 公釐</dd></div>
+      <div><dt>錶耳到錶耳</dt><dd><b>46</b> 公釐</dd></div>
+      <div><dt>錶帶寬</dt><dd><b>20</b> 公釐</dd></div>
+      <div><dt>防水</dt><dd><b>50</b> 公尺</dd></div>
+      <div><dt>動力</dt><dd><b>72</b> 小時</dd></div>
+    </dl>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="h-visit">
+    <div class="visit-photo" id="visitPhoto"></div>
+    <div class="visit-body">
+      <form id="book" novalidate>
+        <h2 id="h-visit">來店裡戴戴看</h2>
+        <p class="lead">台北門市，一次接待一位，約四十分鐘。<span id="bookItem"></span></p>
+        <fieldset id="f-day" tabindex="-1" aria-describedby="e-day">
+          <legend>日期<output id="dayName"></output></legend>
+          <div class="days" id="days"></div>
+          <p class="err" id="e-day" role="alert"></p>
+        </fieldset>
+        <fieldset id="f-time" tabindex="-1" aria-describedby="e-time">
+          <legend>時段</legend>
+          <div class="times" id="times"></div>
+          <p class="err" id="e-time" role="alert"></p>
+        </fieldset>
+        <div class="field">
+          <label for="who">怎麼稱呼你</label>
+          <input id="who" name="who" type="text" maxlength="20" autocomplete="name" placeholder="例如：林小姐" aria-describedby="e-who">
+          <p class="err" id="e-who" role="alert"></p>
+        </div>
+        <button class="btn" type="submit">確定預約</button>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1" aria-labelledby="h-done">
+        <h2 id="h-done"></h2>
+        <dl class="slip">
+          <div><dt>時間</dt><dd id="d-when"></dd></div>
+          <div><dt>地點</dt><dd>台北門市</dd></div>
+          <div><dt>試戴</dt><dd id="d-what"></dd></div>
+          <div><dt>售價</dt><dd id="d-price"></dd></div>
+        </dl>
+        <div class="acts">
+          <button class="btn" type="button" id="ics">存到行事曆</button>
+          <button class="link" type="button" id="again">改時間</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>衡時</span>
+  <span>台北門市　週二到週日 <i>11:00</i> 到 <i>20:00</i></span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

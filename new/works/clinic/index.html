@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>晴日牙醫</title>
+<meta name="description" content="晴日牙醫診所。說說哪裡不舒服，選醫師和時間，線上掛號。">
+<meta name="theme-color" content="#b5c5ce">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5673'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fbfdfe'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=Figtree:wght@300;400&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<div id="home">
+  <header class="bar">
+    <a class="name" href="#top">晴日牙醫</a>
+    <nav aria-label="主選單">
+      <a href="#hours">看診時間</a>
+      <a href="#book" data-mine>掛號</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-in">
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero-m.webp" width="1080" height="1922"><img src="img/hero.webp" width="2200" height="1375" alt="白瓷燒成的臼齒雕塑，立在淺藍色的背景前" fetchpriority="high"></picture>
+        <div class="hero-t">
+          <h1>牙齒的事，<br>慢慢說。</h1>
+          <a class="btn" href="#book" data-mine>掛號</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="say">
+      <h2>先讓您看清楚，<br>再一起決定。</h2>
+      <p>檢查時，醫師會把看到的地方指給您看。<br class="w">要做什麼、來幾次、<span class="nb">多少錢，</span>動手之前都先說好。</p>
+    </section>
+    <figure class="wide" data-open>
+      <div><img src="img/mirror.webp" width="2000" height="1250" loading="lazy" alt="不鏽鋼托盤上的口鏡，鏡面裡映著一顆白牙"></div>
+    </figure>
+
+    <section class="pair">
+      <figure><img src="img/macro.webp" width="1500" height="1500" loading="lazy" alt="臼齒咬合面的近照，看得見牙尖之間的溝紋"></figure>
+      <div>
+        <h2>能留的牙，<br>先留著。</h2>
+        <p>一顆臼齒有四、五個牙尖，中間的溝最容易<span class="nb">藏東西，</span>也最常<span class="nb">從這裡</span><span class="nb">開始壞。</span></p>
+        <p>半年來看一次，多半洗一洗就好。</p>
+      </div>
+    </section>
+
+    <section class="hours" id="hours">
+      <h2>看診時間</h2>
+      <div class="hrs">
+        <p class="now" id="now" aria-live="polite"></p>
+        <table>
+          <thead><tr><td></td><th scope="col">上午</th><th scope="col">下午</th><th scope="col">晚上</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">星期一到五</th><td>9:00 到 12:00</td><td>2:00 到 5:30</td><td>6:30 到 9:00</td></tr>
+            <tr><th scope="row">星期六</th><td>9:00 到 12:00</td><td>2:00 到 5:30</td><td class="off">休息</td></tr>
+            <tr><th scope="row">星期日</th><td class="off" colspan="3">休息</td></tr>
+          </tbody>
+        </table>
+        <p class="note">第一次來，請帶健保卡。<br>平常有在吃藥的，藥袋也一起帶來。</p>
+      </div>
+    </section>
+
+    <section class="end">
+      <h2>哪裡不舒服？</h2>
+      <ul id="quick"></ul>
+    </section>
+  </main>
+
+  <footer><span>晴日牙醫診所</span><a href="#top">回到最上面</a></footer>
+</div>
+
+<div id="booking" hidden>
+  <aside aria-hidden="true"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/hero.webp" alt=""></picture></aside>
+  <div class="desk">
+    <header><button class="back" type="button" id="back">上一步</button><p id="step"></p><a class="leave" href="#top">離開</a></header>
+    <main id="panel" tabindex="-1"></main>
+  </div>
+</div>
+<noscript><style>#booking{display:none}</style></noscript>
+<script src="app.js"></script>
+</body>
+</html>

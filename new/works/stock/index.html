@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>進出｜倉庫管理系統</title>
+<meta name="description" content="進貨、出貨、盤點記在同一本帳，快缺貨的排在最前面。">
+<meta name="theme-color" content="#c3c5c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2f2ef'/%3E%3Crect width='32' height='9' fill='%231b3b74'/%3E%3Cpath d='M6 15v11M10 15v11M15 15v11M18 15v11M24 15v11' stroke='%2317191b' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chiron+Hei+HK:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#overview">直接進入系統</a>
+
+<header class="hero">
+  <picture class="hero-pic">
+    <source media="(max-aspect-ratio: 3/4)" srcset="img/hero-m.webp" width="1000" height="1780">
+    <img src="img/hero.webp" width="2400" height="1500" alt="四個牛皮紙箱整齊疊在淺灰色背景前，箱上貼著條碼標籤" fetchpriority="high">
+  </picture>
+  <div class="hero-bar"><span class="word">進出</span></div>
+  <div class="hero-text">
+    <h1><span>進多少，</span><span>出多少，</span><span>剩多少。</span></h1>
+    <div class="hero-sub">
+      <p><span>進貨、出貨、盤點，</span><span>記在同一本帳。</span></p>
+      <a class="btn" href="#overview">進入系統</a>
+    </div>
+  </div>
+</header>
+
+<section class="one" aria-labelledby="one-h">
+  <picture><source media="(max-aspect-ratio: 3/4)" srcset="img/single-m.webp" width="1000" height="1780"><img src="img/single.webp" width="2200" height="1284" alt="牛皮紙箱近拍，標籤寫著六角螺栓 M8 × 30，儲位 A-03" loading="lazy"></picture>
+  <div class="one-text">
+    <h2 id="one-h"><span>每一箱，</span><span>帳上都找得到。</span></h2>
+    <a class="link" href="#items/HB-0830">看這一箱的進出</a>
+  </div>
+</section>
+
+<main class="app" id="app">
+  <aside class="side">
+    <a class="word" href="#top" data-top>進出</a>
+    <nav class="nav" aria-label="系統">
+      <a href="#overview" data-nav="overview">總覽</a>
+      <a href="#items" data-nav="items">商品</a>
+      <a href="#move/in" data-nav="move">登記</a>
+      <a href="#count" data-nav="count">盤點</a>
+      <a href="#log" data-nav="log">紀錄</a>
+    </nav>
+    <div class="side-foot">
+      <button type="button" class="text" data-act="reset">還原成原本的資料</button>
+      <p><span>資料只存在</span><span>這台裝置。</span></p>
+    </div>
+  </aside>
+  <div class="work">
+    <div class="bar">
+      <button type="button" class="back" data-act="back" hidden>商品</button>
+      <h2 id="title" tabindex="-1">總覽</h2>
+      <div class="bar-act">
+        <button type="button" class="text" data-act="undo" id="undo" disabled>復原<span class="xs">上一步</span></button>
+        <button type="button" class="text" data-act="csv" id="csv">匯出<span class="xs"> CSV</span></button>
+      </div>
+    </div>
+    <div id="view"></div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="ask" aria-labelledby="ask-h">
+  <h3 id="ask-h">還原成原本的資料？</h3>
+  <p id="ask-p"></p>
+  <form method="dialog"><button class="btn quiet" value="no">先不要</button><button class="btn" value="yes">還原</button></form>
+</dialog>
+<noscript><p class="nojs">這個系統要開啟瀏覽器的 JavaScript 才能登記。</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

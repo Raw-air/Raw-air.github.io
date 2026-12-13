@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAW AIR 網站與系統製作</title>
+<meta name="description" content="官網、網購、訂位、預約、後台系統。六件作品都能直接打開來用。">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RAW AIR 網站與系統製作">
+<meta property="og:description" content="六件作品，都能直接打開來用。">
+<meta property="og:image" content="https://raw-air.github.io/new/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;600&display=swap">
+<link rel="stylesheet" href="main.css">
+<link rel="preload" as="image" href="img/open/00.webp" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/openm/00.webp" media="(max-aspect-ratio:1/1)">
+</head>
+<body>
+<a class="skip" href="#works">跳到作品</a>
+<header class="top">
+  <a class="brand" href="#top">RAW AIR</a>
+  <nav aria-label="主選單"><a href="#works">作品</a><a href="#cases">客戶案例</a><a href="#how">合作方式</a><a class="pill" href="#ask">開始討論</a></nav>
+</header>
+
+<main>
+<section class="open" id="top">
+  <div class="pin">
+    <canvas aria-hidden="true"></canvas>
+    <picture class="first"><source media="(max-aspect-ratio:1/1)" srcset="img/openm/00.webp"><img src="img/open/00.webp" alt="一台微微打開的筆電，螢幕的光從縫裡透出來" fetchpriority="high"></picture>
+    <div class="say"><h1>網站，做到好。</h1><p>官網、網購、訂位、後台系統。<wbr><span>從設計到上線，一次做完。</span></p></div>
+  </div>
+</section>
+
+<section class="works" id="works" aria-label="作品"></section>
+
+<section class="cases" id="cases">
+  <header><h2>客戶每天在用的。</h2></header>
+  <div class="lead">
+    <figure><img src="img/case-fruit.webp" width="2400" height="1500" loading="lazy" alt="手機上是果商進銷系統的交貨畫面"></figure>
+    <div><h3>果商進銷系統</h3><p>進貨、出貨、<wbr>籃子和請款，<wbr>原本分散在<wbr>手寫單和 Excel，<wbr>每週重新彙整。<wbr>現在果農、員工、<wbr>老闆<wbr>各用自己的手機，<wbr>記同一本帳。</p><p class="go"><a href="https://fruit-ledger-demo.guoshang-notify.workers.dev/" target="_blank" rel="noopener">打開示範版</a></p></div>
+  </div>
+  <dl>
+    <div><dt>租屋代管網站</dt><dd>中英雙語，<wbr>房源用手機就能改。<wbr>2026 年 12 月上線。</dd></div>
+    <div><dt>錄影類 App 修復</dt><dd>原本做不出新版，<wbr>錄影後相機可能變黑。<wbr>找出原因、<wbr>改好程式，<wbr>已交付。</dd></div>
+    <div><dt>codudo 建站平台</dt><dd>自有產品。<wbr>用說的就能<wbr>開始做網站，<wbr>免費方案已開放。<a href="https://codudo.com/" target="_blank" rel="noopener">打開 codudo</a></dd></div>
+    <div><dt>加密貨幣金融戰爭</dt><dd>自有產品。<wbr>三到五分鐘一場的<wbr>卡牌對戰，<wbr>已在 Google Play 上架。</dd></div>
+  </dl>
+</section>
+
+<section class="how" id="how">
+  <h2>先看到設計，<br>再決定要不要做。</h2>
+  <ol>
+    <li><h3>聊</h3><p>說你要什麼就好，<wbr>不用懂技術。</p></li>
+    <li><h3>看設計</h3><p>先把畫面做出來，<wbr>一起看<wbr>哪裡要改。</p></li>
+    <li><h3>報價，開工</h3><p>範圍確認了<wbr>才報價，<wbr>才開工。</p></li>
+    <li><h3>交件</h3><p>完整試用過<wbr>再付尾款，<wbr>付清後<wbr>原始碼給你。</p></li>
+  </ol>
+</section>
+
+<section class="ask" id="ask">
+  <h2>你想做什麼？</h2>
+  <form>
+    <div class="kinds" role="group" aria-label="要做的東西"></div>
+    <label for="more">說說你的狀況</label>
+    <textarea id="more" rows="3" maxlength="600" placeholder="例如：我開餐廳，想讓客人自己訂位。"></textarea>
+    <div class="send"><button class="pill" type="submit">複製，然後打開 LINE</button><p>LINE ID <b>16225113</b></p></div>
+    <p class="ok" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><p>RAW AIR</p><p>作品中的品牌、商品與人物皆為虛構。</p></footer>
+
+<dialog class="view" aria-label="作品">
+  <div class="bar"><button class="back" type="button">關閉</button><p><b></b><span></span></p><button class="next" type="button">下一件</button><button class="pill same" type="button">我想做這種</button></div>
+  <div class="room"><iframe title="作品" allow="autoplay"></iframe></div>
+</dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>

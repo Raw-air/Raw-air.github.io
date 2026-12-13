@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant" data-c="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>霧岸 香水</title>
+<meta name="description" content="三款香水，海岸的三個時辰。">
+<meta name="theme-color" content="#3a281a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">霧岸</a>
+  <nav><a href="#time">香調</a><a href="#glass">瓶身</a></nav>
+  <button class="bagbtn" type="button">購物袋<span class="n" hidden></span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="shots" aria-hidden="true"></div>
+    <div class="who" aria-live="polite"><h1></h1><p></p></div>
+    <form class="buy">
+      <fieldset class="scent"><legend class="vh">款式</legend></fieldset>
+      <fieldset class="size"><legend class="vh">容量</legend></fieldset>
+      <div class="pay"><output class="price"></output><button class="btn" type="submit">加入購物袋</button></div>
+    </form>
+  </section>
+
+  <section class="cap">
+    <img src="img/cap.webp" width="2400" height="1350" loading="lazy" alt="拉絲黃銅瓶蓋，底下是裝著琥珀色香水的厚玻璃瓶">
+    <h2>蓋子重 62 公克。<br>蓋回去，會有一聲。</h2>
+  </section>
+
+  <section class="time" id="time">
+    <h2><span class="vh">噴上之後 </span><output class="hr" for="h"></output></h2>
+    <div class="notes" aria-live="polite"></div>
+    <div class="dial"><input id="h" type="range" min="0" max="8" step="0.05" value="0" aria-label="噴上之後幾小時"><div class="ticks" aria-hidden="true"><span>剛噴上</span><span>兩小時</span><span>四小時</span><span>六小時</span><span>隔天早上</span></div></div>
+  </section>
+
+  <section class="glass" id="glass">
+    <img src="img/base.webp" width="1600" height="1200" loading="lazy" alt="厚底玻璃瓶的轉角，光從側面穿過">
+    <div><h2>底厚 14 公釐</h2><p>玻璃一次壓成，轉角沒有接縫。用完了帶回店裡，同一只瓶子再裝滿。</p></div>
+  </section>
+</main>
+
+<footer><span class="logo">霧岸</span><button class="txt up" type="button">回到瓶子</button></footer>
+
+<dialog class="bag" aria-labelledby="bt">
+  <div class="in">
+    <header><h2 id="bt">購物袋</h2><button class="txt x" type="button">關閉</button></header>
+    <div class="body"></div>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
