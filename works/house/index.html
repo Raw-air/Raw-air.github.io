@@ -23,6 +23,7 @@
     <a href="#light">光線</a>
     <a href="#wall">牆面</a>
     <a href="#plan">平面</a>
+    <a href="#site">基地</a>
   </nav>
   <a class="go" href="#visit">預約賞屋</a>
 </header>
@@ -35,6 +36,7 @@
     </picture>
     <div class="hero-t">
       <h1 id="name">止水</h1>
+      <span class="mirror" aria-hidden="true">止水</span>
       <p><span>水邊的清水模住宅，</span><span>兩層樓，四戶。</span></p>
     </div>
   </section>
@@ -81,7 +83,7 @@
   <section class="plan" id="plan" aria-labelledby="plan-h">
     <div class="plan-top">
       <h2 id="plan-h">四戶，都面水。</h2>
-      <div class="elev" id="elev"></div>
+      <div class="pick"><div class="elev" id="elev"></div><div class="tabs" id="tabs" role="group" aria-label="戶別"></div></div>
     </div>
     <div class="plan-main">
       <div class="info" id="info" aria-live="polite">
@@ -96,9 +98,56 @@
     </div>
   </section>
 
+  <section class="site" id="site" aria-labelledby="site-h">
+    <div class="site-main">
+      <div class="site-t">
+        <h2 id="site-h">湖的北岸，<wbr>走路就到鎮上。</h2>
+        <dl class="near">
+          <div><dt>湖畔步道入口</dt><dd><i class="by">走路</i>2<i>分鐘</i></dd></div>
+          <div><dt>杉河老街市場</dt><dd><i class="by">走路</i>12<i>分鐘</i></dd></div>
+          <div><dt>杉河國小</dt><dd><i class="by">走路</i>16<i>分鐘</i></dd></div>
+          <div><dt>杉河車站</dt><dd><i class="by">開車</i>5<i>分鐘</i></dd></div>
+          <div><dt>杉河醫院</dt><dd><i class="by">開車</i>14<i>分鐘</i></dd></div>
+          <div><dt>快速道路交流道</dt><dd><i class="by">開車</i>18<i>分鐘</i></dd></div>
+        </dl>
+      </div>
+      <figure class="map">
+        <svg viewBox="0 0 720 560" aria-hidden="true">
+          <path class="m-hill" d="M0 150C70 138 120 96 150 0M0 100C46 92 84 60 104 0M0 52C24 48 44 30 54 0M250 0C262 40 310 70 372 62 420 56 448 28 456 0M300 0C310 22 340 36 372 30 396 26 410 12 414 0"/>
+          <path class="m-lake" d="M70 330C60 260 150 235 240 262 290 277 330 262 380 270 450 281 500 320 520 380 540 450 470 520 360 525 240 530 90 470 70 330Z"/>
+          <path class="m-rip" d="M150 330h70M260 352h110M190 386h56M330 420h90M230 452h120M400 362h60M140 418h44M300 486h70"/>
+          <path class="m-rail" d="M590 0C610 100 650 200 720 300"/><path class="m-tie" d="M590 0C610 100 650 200 720 300"/>
+          <path class="m-st" d="M410 232 428 180M452 222 470 168M398 204 548 150M538 214 520 160M428 180 404 122M470 168 452 106M404 122 500 96"/>
+          <path class="m-blk" d="M416 196l22-8 8 24-22 8zM444 186l18-7 8 24-18 7zM476 174l32-12 8 24-32 12zM434 150l20-7 7 21-20 7zM412 128l28-9 6 18-28 10zM462 140l30-11 6 19-30 11z"/>
+          <path class="m-road" d="M0 318C50 228 160 205 240 232 300 250 340 236 392 244 470 256 530 300 552 372 566 430 540 500 500 560"/>
+          <path class="m-road" d="M392 244C440 226 500 222 548 198 590 176 610 168 640 150 670 132 695 110 720 96"/>
+          <path class="m-trail" d="M292 263C250 252 200 240 160 248 120 256 96 280 86 312"/>
+          <circle class="m-dot" cx="268" cy="258" r="3.5"/><circle class="m-dot" cx="450" cy="212" r="3.5"/><circle class="m-dot" cx="520" cy="210" r="3.5"/><circle class="m-dot" cx="628" cy="146" r="3.5"/>
+          <path class="m-lead" d="M303 250V214"/>
+          <path class="m-plot" d="M290 250h26v16h-26z"/><rect class="m-here" x="295" y="254" width="16" height="8"/>
+          <path class="m-n" d="M664 470V410M664 410l-9 20M664 410l9 20"/>
+          <path class="m-bar" d="M584 522v8h90v-8M629 526v4"/>
+        </svg>
+        <span class="here" style="--x:303;--y:196">止水</span><span class="water" style="--x:296;--y:392">泊雲湖</span><span class="l" style="--x:64;--y:206">環湖路</span><span class="l" style="--x:120;--y:292">湖畔步道</span><span style="--x:444;--y:76">杉河老街</span><span class="l" style="--x:534;--y:232">杉河國小</span><span class="r" style="--x:606;--y:122">杉河車站</span><span class="r" style="--x:716;--y:62">往交流道</span><span style="--x:664;--y:392">北</span><span style="--x:629;--y:504">500 公尺</span>
+        <figcaption class="vh">位置圖：止水在泊雲湖北岸、環湖路旁，往東是杉河鎮的老街、國小和車站。</figcaption>
+      </figure>
+    </div>
+    <h3 class="vh">建案資料</h3>
+    <dl class="facts">
+      <div><dt>戶數</dt><dd>4<i>戶</i></dd></div>
+      <div><dt>樓層</dt><dd>地上 2<i>層</i></dd></div>
+      <div><dt>結構</dt><dd>鋼筋混凝土，清水模外牆</dd></div>
+      <div><dt>基地面積</dt><dd>357<i>坪</i></dd></div>
+      <div><dt>建蔽率</dt><dd>24<i>%</i></dd></div>
+      <div><dt>預計完工</dt><dd>2027 年第三季</dd></div>
+      <div><dt>建築設計</dt><dd>岫川建築事務所</dd></div>
+      <div><dt>營造</dt><dd>衡埕營造</dd></div>
+    </dl>
+  </section>
+
   <section class="room" aria-labelledby="room-h">
-    <figure><img src="img/room.webp" width="2000" height="1250" loading="lazy" alt="從客廳望出去，窗外是水面、對岸的樹林和遠山"></figure>
-    <h2 id="room-h">坐下來，<wbr>先看到水，<wbr>再看到山。</h2>
+    <figure><img src="img/room.webp" width="2000" height="1250" loading="lazy" alt="清晨的客廳與餐桌，斜陽照在清水模牆上，窗外是起霧的水面和遠山"></figure>
+    <h2 id="room-h">坐下來，<br>先看到水，<wbr>再看到山。</h2>
   </section>
 
   <section class="visit" id="visit" aria-labelledby="visit-h">

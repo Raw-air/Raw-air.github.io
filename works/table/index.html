@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>八席</title>
 <meta name="description" content="只有八個位子的餐廳，沒有菜單。選日期、選座位，線上訂位。">
-<meta name="theme-color" content="#0b0807">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0807'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f0b46e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c0d0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0d0e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f0b46e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@300;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<noscript><style>.cover{--q:1}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#book">直接訂位</a>
 
 <header class="head" id="head" hidden>
   <a class="head-name" href="#top">八席</a>
+  <nav class="head-nav" aria-label="段落"><a href="#ware">器皿</a><a href="#facts">時刻</a><a href="#rules">規矩</a></nav>
   <a class="head-book" href="#book">訂位</a>
 </header>
 
@@ -32,28 +34,37 @@
       <p><span>每晚八個位子，</span><span>吃當天的東西。</span></p>
     </div>
     <a class="btn cover-btn" href="#book">訂位</a>
+    <div class="door">
+      <div class="say-in">
+        <h2>沒有菜單。</h2>
+        <p>早上去市場看過，<br>才知道晚上煮什麼。<br>您只要告訴我們，<br>哪些東西不能吃。</p>
+      </div>
+    </div>
 </section>
-
-<section class="say">
-  <div class="say-in">
-    <h2>沒有菜單。</h2>
-    <p>早上去市場看過，<br>才知道晚上煮什麼。<br>您只要告訴我們，<br>哪些東西不能吃。</p>
-  </div>
-</section>
+<div class="say"></div>
 </div>
 
-<section class="ware">
+<section class="ware" id="ware">
   <img src="img/ware.webp" width="2400" height="1500" loading="lazy" alt="一排手拉陶碗，釉色和高矮都不一樣">
   <p>碗是手拉的，<br>每一只都不一樣。</p>
 </section>
 
-<section class="facts">
-  <h2>兩個半小時，<br>大約十道。</h2>
+<section class="facts" id="facts">
+  <h2 class="vh">兩個半小時，<br>大約十道。</h2>
   <dl>
     <div><dt>開席</dt><dd><span class="n">17:30</span><span class="n">20:30</span></dd></div>
     <div><dt>公休</dt><dd>週一、週二</dd></div>
     <div><dt>每位</dt><dd><span class="n">3,200</span> 元，到店付款</dd></div>
     <div><dt>座位</dt><dd>八席，都面對廚房</dd></div>
+  </dl>
+</section>
+
+<section class="rules" id="rules">
+  <h2 class="vh">訂位之前</h2>
+  <dl>
+    <div><dt>取消</dt><dd><span>不收訂金。</span><span>要改日期或人數，</span><span>請在前一天以前取消再重訂，</span><span>位子會馬上放出來。</span></dd></div>
+    <div><dt>忌口</dt><dd><span>訂位時勾選不能吃的東西，</span><span>其他的寫一句話給廚房。</span><span>當天才說，備料來不及換。</span></dd></div>
+    <div><dt>位置</dt><dd><span>榆木巷七號。</span><span>門口一盞燈，沒有招牌。</span><span>巷子窄，車請停在巷口外。</span></dd></div>
   </dl>
 </section>
 

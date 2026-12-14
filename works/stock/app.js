@@ -36,27 +36,32 @@ const suggest = i => Math.max(1, Math.ceil((i.safe * 1.6 - stock.get(i.sku)) / i
 // 底下有固定的操作列時，提示往上讓開
 const lift = () => { const r = $('.reg-r, .count-foot')?.getBoundingClientRect(), up = r && r.bottom > innerHeight - 90 && r.top < innerHeight ? innerHeight - r.top + 12 : 0; $('#toast').style.bottom = up ? up + 'px' : '' }
 let tt, tAt = 0; function toast(text, act, fn) { const t = $('#toast'); tAt = act ? Infinity : Date.now(); lift(); t.innerHTML = `<span>${esc(text)}</span>${act ? `<button type="button">${act}</button>` : ''}`; t.classList.add('on'); if (act) $('button', t).onclick = () => { t.classList.remove('on'); fn() }; clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), act ? 7000 : 4200) }
+const ratio = i => stock.get(i.sku) / i.safe, hot = i => ratio(i) <= 1 / 3
+const need = i => `<span class="lv to${hot(i) ? ' hot' : ''}" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, ratio(i) * 100)).toFixed(1)}%"></i></span><span class="pc">${Math.round(ratio(i) * 100)}%</span>`
 const level = i => `<span class="lv${low(i) ? ' low' : ''}" aria-hidden="true"><i style="width:${Math.min(100, stock.get(i.sku) / i.safe / 2.5 * 100).toFixed(1)}%"></i></span>`
 const nm = i => `<span class="nm"><b>${esc(i.name)}</b> <span>${esc(i.spec)}</span></span>`
 const seg = (name, opts, cur, label) => `<div class="seg" role="radiogroup" aria-label="${label}">${opts.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${String(v) === String(cur) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`
+const loc = l => `<span class="loc"><b>${l[0]}</b>${l.slice(2)}</span>`
+const C39 = { 0: '000110100', 1: '100100001', 2: '001100001', 3: '101100000', 4: '000110001', 5: '100110000', 6: '001110000', 7: '000100101', 8: '100100100', 9: '001100100', A: '100001001', B: '001001001', C: '101001000', D: '000011001', E: '100011000', F: '001011000', G: '000001101', H: '100001100', I: '001001100', J: '000011100', K: '100000011', L: '001000011', M: '101000010', N: '000010011', O: '100010010', P: '001010010', Q: '000000111', R: '100000110', S: '001000110', T: '000010110', U: '110000001', V: '011000001', W: '111000000', X: '010010001', Y: '110010000', Z: '011010000', '-': '010000101', '*': '010010100' }
+const bars = s => { let x = 0, d = ''; for (const c of `*${s}*`) { const p = C39[c] || C39['-']; for (let k = 0; k < 9; k++) { const w = p[k] === '1' ? 3 : 1; if (k % 2 === 0) d += `M${x} 0h${w}v10h${-w}z`; x += w } x++ } return `<svg class="bc" viewBox="0 0 ${x - 1} 10" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>` }
 const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + nf(Math.abs(n))
-const logRow = (m, withName, when) => `<tr><td class="when">${when}</td><td class="kind">${KIND[m.kind]}</td>${withName ? `<td class="grow"><a href="#items/${m.sku}">${nm(BY.get(m.sku))}</a></td>` : ''}<td class="who">${esc([m.who, m.note].filter(Boolean).join('，'))}</td><td class="num"><b>${signed(m.n)}</b></td><td class="num dim after">${nf(m.after)}</td></tr>`
+const logRow = (m, withName, when) => `<tr><td class="when">${when}</td><td class="kind k-${m.kind}"><span>${KIND[m.kind]}</span></td>${withName ? `<td class="grow"><a href="#items/${m.sku}">${nm(BY.get(m.sku))}</a></td>` : ''}<td class="who">${esc([m.who, m.note].filter(Boolean).join('，'))}</td><td class="num"><b>${signed(m.n)}</b></td><td class="num dim after">${nf(m.after)}</td></tr>`
 const download = (name, rows) => { const s = '﻿' + rows.map(r => r.map(c => { c = String(c); return /[",\r\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c }).join(',')).join('\r\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(`已匯出 ${rows.length - 1} 筆，檔名 ${name}`) }
 
 const view = $('#view'), title = $('#title'), app = $('#app'), wide = matchMedia('(min-width: 1180px)'), narrow = matchMedia('(max-width: 759px)')
-const ui = { q: '', cat: 'all', only: false, sort: 'loc', dir: 1, sku: null, kind: 'in', log: 'all', logN: 40, zone: 'A', range: 90, countDone: null }
+const ui = { bay: 'HB-0830', q: '', cat: 'all', only: false, sort: 'loc', dir: 1, sku: null, kind: 'in', log: 'all', logN: 40, zone: 'A', range: 90, countDone: null }
 const V = {}
 
 /* ---------- 總覽 ---------- */
 V.overview = () => {
-  const L = ITEMS.filter(low).sort((a, b) => days(a) - days(b)), total = ITEMS.reduce((s, i) => s + stock.get(i.sku) * i.cost, 0), last = moves.slice(-6).reverse()
+  const L = ITEMS.filter(low).sort((a, b) => ratio(a) - ratio(b) || days(a) - days(b)), total = ITEMS.reduce((s, i) => s + stock.get(i.sku) * i.cost, 0), last = moves.slice(-6).reverse()
   const d30 = day0(Date.now()) - 30 * 864e5, n30 = k => nf(moves.filter(m => m.t >= d30 && m.kind === k).length)
   return {
     title: L.length ? `${L.length} 項該補貨` : '目前沒有缺貨',
-    html: (L.length ? `<table class="t short"><thead><tr><th>品名</th><th class="c-lv"><span class="sr">水位</span></th><th class="num">現有</th><th class="num c-safe">安全量</th><th class="num c-days">還能撐</th><th><span class="sr">補貨</span></th></tr></thead><tbody>${L.map(i => `<tr><td class="grow"><a href="#items/${i.sku}">${nm(i)}</a></td><td class="c-lv">${level(i)}</td><td class="num q low">${nf(stock.get(i.sku))}<small>${i.unit}</small></td><td class="num dim c-safe">${nf(i.safe)}</td><td class="num c-days">${Number.isFinite(days(i)) ? `${days(i)} 天` : '沒有出貨'}</td><td class="act"><a class="btn quiet small" href="#move/in/${i.sku}/${suggest(i)}" aria-label="${esc(full(i))} 進貨 ${nf(suggest(i))} ${i.unit}">補 ${nf(suggest(i))} ${i.unit}</a></td></tr>`).join('')}</tbody></table>`
+    html: (L.length ? `<table class="t short"><thead><tr><th class="c-loc">儲位</th><th>品名</th><th class="c-lv">現有 ÷ 安全量</th><th class="num">現有</th><th class="num c-safe">安全量</th><th class="num c-days">還能撐</th><th><span class="sr">補貨</span></th></tr></thead><tbody>${L.map(i => `<tr${hot(i) ? ' class="hot"' : ''}><td class="c-loc">${loc(i.loc)}</td><td class="grow"><a href="#items/${i.sku}">${nm(i)}</a></td><td class="c-lv">${need(i)}</td><td class="num q low"><span class="v">${nf(stock.get(i.sku))}</span><small>${i.unit}</small></td><td class="num dim c-safe">${nf(i.safe)}</td><td class="num c-days">${Number.isFinite(days(i)) ? `${days(i)} 天` : '沒有出貨'}</td><td class="act"><a class="btn quiet small" href="#move/in/${i.sku}/${suggest(i)}" aria-label="${esc(full(i))} 進貨 ${nf(suggest(i))} ${i.unit}">補 ${nf(suggest(i))} ${i.unit}</a></td></tr>`).join('')}</tbody></table>`
       : '<p class="empty">每一項都在安全量以上。</p>')
       + `<dl class="sum"><div><dt>商品</dt><dd>${ITEMS.length}<small>項</small></dd></div><div><dt>庫存金額</dt><dd>${nf(total)}<small>元</small></dd></div><div><dt>近 30 天進貨</dt><dd>${n30('in')}<small>筆</small></dd></div><div><dt>近 30 天出貨</dt><dd>${n30('out')}<small>筆</small></dd></div></dl>`
-      + `<div class="h"><h3>最近進出</h3><a class="link" href="#log">全部紀錄</a></div><table class="t log"><tbody>${last.map(m => logRow(m, true, `${md(m.t)} ${hm(m.t)}`)).join('')}</tbody></table>`,
+      + `<div class="h"><h3>最近進出</h3><a class="link" href="#log">全部紀錄</a></div><table class="t log last"><tbody>${last.map(m => logRow(m, true, `${md(m.t)} ${hm(m.t)}`)).join('')}</tbody></table>`,
     csv: () => download(`補貨清單-${ymd(Date.now())}.csv`, [['貨號', '品名', '規格', '儲位', '現有', '安全量', '建議進貨', '單位'], ...L.map(i => [i.sku, i.name, i.spec, i.loc, stock.get(i.sku), i.safe, suggest(i), i.unit])]),
   }
 }
@@ -69,7 +74,7 @@ function found() {
   return ITEMS.filter(i => (ui.cat === 'all' || i.cat === +ui.cat) && (!ui.only || low(i)) && q.every(w => norm(i.sku + i.name + i.spec + i.loc + CATS[i.cat]).includes(w)))
     .sort((a, b) => { const x = f(a), y = f(b); return (typeof x === 'number' ? x - y : x.localeCompare(y, 'zh-Hant-TW', { numeric: true })) * ui.dir || a.loc.localeCompare(b.loc) })
 }
-const listRows = L => L.length ? L.map(i => `<tr data-sku="${i.sku}" tabindex="-1" aria-selected="${i.sku === ui.sku}"><td class="grow">${nm(i)}</td><td class="c-sku">${i.sku}</td><td class="c-loc">${i.loc}</td><td class="num q${low(i) ? ' low' : ''}">${nf(stock.get(i.sku))}<small>${i.unit}</small></td><td class="num dim c-safe">${nf(i.safe)}</td><td class="c-lv">${level(i)}</td></tr>`).join('') : `<tr class="none"><td colspan="6">找不到${ui.q.trim() ? `「${esc(ui.q.trim())}」` : '符合的商品'}。<button type="button" class="link" data-act="clear">清除條件</button></td></tr>`
+const listRows = L => L.length ? L.map(i => `<tr data-sku="${i.sku}" tabindex="-1" aria-selected="${i.sku === ui.sku}"><td class="grow">${nm(i)}</td><td class="c-sku">${i.sku}</td><td class="c-loc">${loc(i.loc)}</td><td class="num q${low(i) ? ' low' : ''}"><span class="v">${nf(stock.get(i.sku))}</span><small>${i.unit}</small></td><td class="num dim c-safe">${nf(i.safe)}</td><td class="c-lv">${level(i)}</td></tr>`).join('') : `<tr class="none"><td colspan="6">找不到${ui.q.trim() ? `「${esc(ui.q.trim())}」` : '符合的商品'}。<button type="button" class="link" data-act="clear">清除條件</button></td></tr>`
 function drawList() {
   const b = $('#rows'); if (!b) return; const L = found(); b.innerHTML = listRows(L); $('#found').textContent = L.length === ITEMS.length ? `${L.length} 項` : `${L.length} 項，共 ${ITEMS.length} 項`
   const r = $('tr[aria-selected=true]', b) || $('tr[data-sku]', b); if (r) r.tabIndex = 0
@@ -97,7 +102,7 @@ function detail(sku) {
   <div class="two">${low(i) ? `<a class="btn" href="#move/in/${sku}/${suggest(i)}">進貨</a><a class="btn quiet" href="#move/out/${sku}">出貨</a>` : `<a class="btn" href="#move/out/${sku}">出貨</a><a class="btn quiet" href="#move/in/${sku}">進貨</a>`}</div>
   <div class="ch-head"><p id="read" aria-live="polite"></p>${seg('range', [[30, '30 天'], [90, '90 天']], ui.range, '期間')}</div>
   <div class="chart" id="chart" data-sku="${sku}" tabindex="0" role="group" aria-label="${esc(full(i))} 庫存折線，左右鍵看每一天"></div>
-  <dl class="spec"><div><dt>貨號</dt><dd>${i.sku}</dd></div><div><dt>儲位</dt><dd>${i.loc}</dd></div><div><dt>安全量</dt><dd>${nf(i.safe)} ${i.unit}</dd></div><div><dt>包裝</dt><dd>每${i.packName} ${nf(i.pack)} ${i.unit}</dd></div></dl>
+  <dl class="spec"><div><dt>儲位</dt><dd>${loc(i.loc)}</dd></div><div class="s-code"><dt>貨號</dt><dd>${bars(i.sku)}<span>${i.sku}</span></dd></div><div><dt>安全量</dt><dd>${nf(i.safe)} ${i.unit}</dd></div><div><dt>包裝</dt><dd>每${i.packName} ${nf(i.pack)} ${i.unit}</dd></div></dl>
   <table class="t log mini"><thead><tr><th>日期</th><th>類型</th><th>來源去處</th><th class="num">數量</th><th class="num">結餘</th></tr></thead><tbody>${L.map(m => logRow(m, false, md(m.t))).join('')}</tbody></table>`
 }
 /* 折線：一天一階，高度是當天收工時的數量 */
@@ -116,7 +121,7 @@ function chart() {
     const W = box.clientWidth, H = box.clientHeight, r = 48, t = 12, b = 26, X = k => (W - r) * k / (N - 1), Y = v => t + (H - t - b) * (1 - v / max); g = { W, X, Y, r }
     let d = `M0 ${Y(pts[0].q).toFixed(1)}`; for (let k = 1; k < N; k++) d += `H${X(k).toFixed(1)}V${Y(pts[k].q).toFixed(1)}`
     const ticks = N === 90 ? [0, 30, 60, 89] : [0, 10, 20, 29], near = v => Math.abs(Y(v) - Y(i.safe)) < 15
-    box.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><g class="ax"><line x2="${W - r}" y1="${Y(0)}" y2="${Y(0)}"/><line x2="${W - r}" y1="${Y(max)}" y2="${Y(max)}"/><text x="${W}" y="${Y(0) + 4}" text-anchor="end">${near(0) ? '' : 0}</text><text x="${W}" y="${Y(max) + 5}" text-anchor="end">${near(max) ? '' : nf(max)}</text>${ticks.map((k, n) => `<text x="${X(k)}" y="${H - 4}" text-anchor="${n === 0 ? 'start' : n === 3 ? 'end' : 'middle'}">${k === N - 1 ? '今天' : md(pts[k].a)}</text>`).join('')}</g><line class="safe" x2="${W - r}" y1="${Y(i.safe)}" y2="${Y(i.safe)}"/><text class="safe-t" x="${W}" y="${Y(i.safe) + 4}" text-anchor="end">${nf(i.safe)}</text><path class="ln" d="${d}"/><circle class="end" r="4" cx="${X(N - 1)}" cy="${Y(pts[N - 1].q)}"/><g class="cur" display="none"><line y1="${t}" y2="${Y(0)}"/><circle r="4.5"/></g></svg>`
+    box.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><g class="ax"><line x2="${W - r}" y1="${Y(0)}" y2="${Y(0)}"/><line x2="${W - r}" y1="${Y(max)}" y2="${Y(max)}"/><text x="${W}" y="${Y(0) + 4}" text-anchor="end">${near(0) ? '' : 0}</text><text x="${W}" y="${Y(max) + 5}" text-anchor="end">${near(max) ? '' : nf(max)}</text>${ticks.map((k, n) => `<text x="${X(k)}" y="${H - 4}" text-anchor="${n === 0 ? 'start' : n === 3 ? 'end' : 'middle'}">${k === N - 1 ? '今天' : md(pts[k].a)}</text>`).join('')}</g><line class="safe" x2="${W - r}" y1="${Y(i.safe)}" y2="${Y(i.safe)}"/><rect class="safe-b" x="${W - r + 6}" y="${Y(i.safe) - 9}" width="${r - 6}" height="18"/><text class="safe-t" x="${W - 4}" y="${Y(i.safe) + 4}" text-anchor="end">${nf(i.safe)}</text><path class="ln" d="${d}"/><circle class="end" r="4" cx="${X(N - 1)}" cy="${Y(pts[N - 1].q)}"/><g class="cur" display="none"><line y1="${t}" y2="${Y(0)}"/><circle r="4.5"/></g></svg>`
     mark()
   }
   function mark() { const c = $('.cur', box); if (!c) return; box.classList.toggle('on', cur >= 0); if (cur < 0) { c.setAttribute('display', 'none'); idle(); return } c.removeAttribute('display'); const x = g.X(cur); $('line', c).setAttribute('x1', x); $('line', c).setAttribute('x2', x); $('circle', c).setAttribute('cx', x); $('circle', c).setAttribute('cy', g.Y(pts[cur].q)); read(cur) }
@@ -168,7 +173,7 @@ function regInit() {
     n.setAttribute('aria-invalid', over || (tried && !k)); $('#n-e').innerHTML = over ? `${i.loc} 只有 ${nf(q)} ${i.unit}，出不了 ${nf(k)} ${i.unit}。${q ? `<button type="button" class="link" data-fit="${q}">改成 ${nf(q)} ${i.unit}</button>` : '要先進貨才能出。'}` : tried && !k ? '還沒填數量。' : ''
     $('#after').innerHTML = (i ? `<p class="af-h">${k && !over ? word + '後' : '現有'}</p><p class="big${(over ? q : a) < i.safe ? ' low' : ''}"><b>${nf(over ? q : a)}</b>${i.unit}</p>
       ${bar(i, q, over ? q : a)}
-      <dl class="spec">${k && !over ? `<div><dt>現有</dt><dd>${nf(q)} ${i.unit}</dd></div><div><dt>${word}</dt><dd>${signed(ui.kind === 'in' ? k : -k)} ${i.unit}</dd></div>` : `<div><dt>還能撐</dt><dd>${Number.isFinite(days(i)) ? days(i) + ' 天' : '沒有出貨'}</dd></div>`}<div><dt>儲位</dt><dd>${i.loc}</dd></div></dl>
+      <dl class="spec">${k && !over ? `<div><dt>現有</dt><dd>${nf(q)} ${i.unit}</dd></div><div><dt>${word}</dt><dd>${signed(ui.kind === 'in' ? k : -k)} ${i.unit}</dd></div>` : `<div><dt>還能撐</dt><dd>${Number.isFinite(days(i)) ? days(i) + ' 天' : '沒有出貨'}</dd></div>`}<div><dt>儲位</dt><dd>${loc(i.loc)}</dd></div></dl>
       <p class="af-s">${over ? '<span>數量超過現有庫存，</span><span>這筆還不能登記。</span>' : k && a < i.safe ? `登記後會比安全量少 ${nf(i.safe - a)} ${i.unit}。` : ''}</p>` : '<p class="af-h">先選一項商品。</p>') + `<button class="btn wide" type="submit"${over ? ' aria-disabled="true"' : ''}>${i && k && !over ? `${word} ${nf(k)} ${i.unit}` : `登記${word}`}</button>`
   }
   const close = () => { ul.hidden = true; it.setAttribute('aria-expanded', false); it.removeAttribute('aria-activedescendant'); hot = -1 }
@@ -206,16 +211,16 @@ function regInit() {
 }
 
 /* ---------- 盤點 ---------- */
-const ZONES = ['A', 'B', 'C', 'D', 'E']
+const ZONES = ['A', 'B', 'C', 'D', 'E'], BYLOC = [...ITEMS].sort((a, b) => a.loc < b.loc ? -1 : 1)
 V.count = () => {
   if (ui.countDone) {
     const r = ui.countDone; ui.countDone = null
     return { title: '盤點完成', nocsv: true, html: `<div class="fin wide"><p class="fin-s">${r.zone} 區點了 ${r.n} 項，${r.lines.length ? `改了 ${r.lines.length} 項。` : '全部和帳上一樣。'}</p>${r.lines.length ? `<table class="t"><thead><tr><th>品名</th><th class="num">原本</th><th class="num">現在</th><th class="num">差異</th></tr></thead><tbody>${r.lines.map(l => `<tr><td class="grow">${nm(BY.get(l.sku))}</td><td class="num dim">${nf(stock.get(l.sku) - l.n)}</td><td class="num">${nf(stock.get(l.sku))}</td><td class="num"><b>${signed(l.n)}</b></td></tr>`).join('')}</tbody></table>` : ''}<div class="two"><a class="btn" href="#count">點 ${ui.zone} 區</a><a class="btn quiet" href="#log">看紀錄</a></div></div>` }
   }
-  const L = ITEMS.filter(i => i.loc[0] === ui.zone)
+  const L = BYLOC.filter(i => i.loc[0] === ui.zone)
   return {
     title: '盤點', nocsv: true,
-    html: `${seg('zone', ZONES.map(z => [z, z + ' 區']), ui.zone, '儲位區')}<table class="t count"><thead><tr><th class="c-loc">儲位</th><th>品名</th><th class="num c-book">帳上</th><th class="num">實際</th><th class="num diff">差異</th></tr></thead><tbody>${L.map(i => `<tr><td class="c-loc">${i.loc}</td><td class="grow">${nm(i)}<span class="bk">${i.loc}，帳上 ${nf(stock.get(i.sku))} ${i.unit}</span></td><td class="num c-book">${nf(stock.get(i.sku))}<small>${i.unit}</small></td><td class="num"><input data-sku="${i.sku}" inputmode="numeric" maxlength="6" autocomplete="off" enterkeyhint="next" aria-label="${esc(full(i))} 實際數量，帳上 ${stock.get(i.sku)}" value="${esc(store.draft[i.sku] ?? '')}"></td><td class="num diff"></td></tr>`).join('')}</tbody></table><div class="count-foot"><p id="cs" aria-live="polite"></p><div class="two"><button type="button" class="btn quiet" id="same">其餘都相符</button><button type="button" class="btn" id="apply">完成盤點</button></div></div>`,
+    html: `${seg('zone', ZONES.map(z => [z, z + ' 區']), ui.zone, '儲位區')}<table class="t count"><thead><tr><th class="c-loc">儲位</th><th>品名</th><th class="num c-book">帳上</th><th class="num">實際</th><th class="num diff">差異</th></tr></thead><tbody>${L.map(i => `<tr><td class="c-loc">${loc(i.loc)}</td><td class="grow">${nm(i)}<span class="bk">${i.loc}，帳上 ${nf(stock.get(i.sku))} ${i.unit}</span></td><td class="num c-book">${nf(stock.get(i.sku))}<small>${i.unit}</small></td><td class="num"><input data-sku="${i.sku}" inputmode="numeric" maxlength="6" autocomplete="off" enterkeyhint="next" aria-label="${esc(full(i))} 實際數量，帳上 ${stock.get(i.sku)}" value="${esc(store.draft[i.sku] ?? '')}"></td><td class="num diff"></td></tr>`).join('')}</tbody></table><div class="count-foot"><p id="cs" aria-live="polite"></p><div class="two"><button type="button" class="btn quiet" id="same">其餘都相符</button><button type="button" class="btn" id="apply">完成盤點</button></div></div>`,
     after() {
       const ins = $$('.count input'), val = x => store.draft[x.dataset.sku], diff = x => val(x) == null ? null : +val(x) - stock.get(x.dataset.sku)
       const sum = () => { let n = 0, k = 0; ins.forEach(x => { const d = diff(x), c = $('.diff', x.closest('tr')); c.textContent = d == null ? '' : d ? signed(d) : '相符'; c.classList.toggle('low', !!d); if (d != null) { n++; if (d) k++ } }); $('#cs').textContent = n ? `點了 ${n} 項，共 ${L.length} 項${k ? `，${k} 項有差異` : ''}` : `${ui.zone} 區共 ${L.length} 項`; $('#same').disabled = n === L.length; $('#apply').disabled = !n; return n }
@@ -241,18 +246,20 @@ V.log = () => {
 }
 
 /* ---------- 換頁 ---------- */
-let now, jump = true, listY = 0
+let now, jump = true, listY = 0, at = 'overview'
+const hash = () => location.hash.slice(1), isV = s => !!V[s.split('/')[0]]
 const appTop = () => app.getBoundingClientRect().top + scrollY, go = (top, smooth) => scrollTo({ top, behavior: smooth && !calm() ? 'smooth' : 'instant' })
 function route(move = true) {
-  const [v, ...a] = location.hash.slice(1).split('/'), name = V[v] ? v : 'overview'
-  now = V[name](a); view.innerHTML = now.html; view.dataset.v = name; title.textContent = now.title; $('[data-act=back]').hidden = !now.back; $('#csv').hidden = !!now.nocsv
+  if (isV(hash())) at = hash()
+  const [name, ...a] = at.split('/'), y0 = appTop(), away = scrollY < y0 - 4 || scrollY > y0 + app.offsetHeight - 120
+  now = V[name](a); if (isV(hash())) at = hash(); view.innerHTML = now.html; view.dataset.v = name; title.textContent = now.title; $('[data-act=back]').hidden = !now.back; $('#csv').hidden = !!now.nocsv
   $$('[data-nav]').forEach(n => n.dataset.nav === name ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'))
   now.after?.()
-  if (move && V[v]) { const y = appTop(); go(y, !jump && scrollY < y - 4) }
-  lift()
+  if (move && isV(hash())) go(appTop(), !jump && away)
+  home(); lift()
 }
 addEventListener('hashchange', e => {
-  if (!V[location.hash.slice(1).split('/')[0]]) { go(0, true); return }
+  if (!isV(hash())) { if (!hash()) go(0, true); return }
   if (Date.now() - tAt > 600) $('#toast').classList.remove('on')
   const wasList = /#items$/.test(e.oldURL), toList = /#items$/.test(e.newURL) && /#items\//.test(e.oldURL), inApp = scrollY >= appTop() - 4
   if (wasList) listY = scrollY
@@ -262,12 +269,33 @@ addEventListener('hashchange', e => {
 // 寬畫面：清單不動，只換右邊
 function pick(sku, focus) { if (!BY.has(sku)) return; ui.sku = sku; $$('#rows tr[data-sku]').forEach(r => { const s = r.dataset.sku === sku; r.setAttribute('aria-selected', s); r.tabIndex = s ? 0 : -1; if (s && focus) { r.focus({ preventScroll: true }); r.scrollIntoView({ block: 'nearest' }) } }); $('#detail').innerHTML = detail(sku); chart(); history.replaceState(0, '', '#items/' + sku) }
 
+const WK = '日一二三四五六'
+function home() {
+  const t = Date.now(), n = ITEMS.filter(low).length, last = moves.at(-1)
+  $('#k-low').textContent = n ? `${n} 項` : '都夠'
+  $('#k-loc').textContent = `${ITEMS.length} 格`
+  $('#k-last').textContent = `${ymd(last.t) === ymd(t) ? '今天' : md(last.t)} ${hm(last.t)}`
+  $('#k-bc').innerHTML = `${bars(ymd(t).replace(/-/g, ''))}<span>${ymd(t).replace(/-/g, ' ')}</span>`
+  $('#k-day').innerHTML = `${md(t)}<small>（${WK[new Date(t).getDay()]}）</small>`
+  $('#rack').innerHTML = ZONES.map(z => `<div class="zone"><b>${z}</b><div class="bays">${BYLOC.filter(i => i.loc[0] === z).map(i => `<button type="button" data-bay="${i.sku}" aria-pressed="${i.sku === ui.bay}"${low(i) ? ' class="low"' : ''} aria-label="${i.loc} ${esc(full(i))}，${nf(stock.get(i.sku))} ${i.unit}${low(i) ? '，低於安全量' : ''}">${i.loc.slice(2)}</button>`).join('')}</div></div>`).join('')
+  $('#trail-rows').innerHTML = moves.slice(-8).reverse().map(m => logRow(m, true, `${md(m.t)} ${hm(m.t)}`)).join('')
+  label()
+}
+function label() {
+  const i = BY.get(ui.bay), q = stock.get(i.sku)
+  $('#lbl').innerHTML = `<p class="lbl-n">${esc(i.name)}</p><p class="lbl-s">${esc(i.spec)}</p><div class="lbl-b"><div class="code">${bars(i.sku)}<span>${i.sku}</span></div><p class="lbl-q${low(i) ? ' low' : ''}"><b>${nf(q)}</b>${i.unit}</p><p class="lbl-l">${i.loc}</p></div>`
+  $('#lbl-act').innerHTML = `<a class="btn" href="#items/${i.sku}">看這一項的進出</a><a class="btn quiet" href="#move/${low(i) ? 'in' : 'out'}/${i.sku}">登記${low(i) ? '進貨' : '出貨'}</a>`
+}
+
 const ACT = {
   undo, reset, csv: () => now.csv?.(), back: () => { location.hash = '#items' }, more: () => { ui.logN += 40; const y = scrollY; route(false); go(y) },
   clear: () => { ui.q = ''; ui.cat = 'all'; ui.only = false; route(false); $('#q').focus({ preventScroll: true }) },
 }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-top]')) { e.preventDefault(); history.replaceState(0, '', location.pathname); go(0, true); return }
+  const sec = e.target.closest('a[data-go]'), bay = e.target.closest('[data-bay]')
+  if (sec) { e.preventDefault(); const t = $(sec.getAttribute('href')); go(t.getBoundingClientRect().top + scrollY, true); t.focus({ preventScroll: true }); return }
+  if (bay) { ui.bay = bay.dataset.bay; $$('[data-bay]').forEach(b => b.setAttribute('aria-pressed', b === bay)); label(); return }
   const same = e.target.closest('a[href^="#"]'); if (same) { if (same.getAttribute('href') === location.hash) { e.preventDefault(); route() } return }
   const b = e.target.closest('[data-act]'), r = e.target.closest('#rows tr[data-sku]'), h = e.target.closest('th[data-sort]')
   if (b) ACT[b.dataset.act]?.()
@@ -300,5 +328,8 @@ function reset() {
 addEventListener('storage', e => { if (e.key === KEY || e.key === null) { load(); syncUndo(); if (!/^(INPUT|SELECT)$/.test(document.activeElement?.tagName)) route(false) } })
 wide.addEventListener('change', () => { if (view.dataset.v === 'items') route(false) })
 
+// 內容捲到標題列底下時，標題列才畫底線
+const stuck = () => $('.bar').classList.toggle('stuck', view.getBoundingClientRect().top < $('.bar').getBoundingClientRect().bottom - 1)
+addEventListener('scroll', stuck, { passive: true })
 load(); syncUndo(); if (V[location.hash.slice(1).split('/')[0]]) { history.scrollRestoration = 'manual'; addEventListener('load', () => go(appTop()), { once: true }) }
 route(); jump = false

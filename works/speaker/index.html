@@ -3,113 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>低迴　家用喇叭</title>
-<meta name="description" content="低迴家用喇叭。整圈布面、霧面玻璃、一顆單體。三種顏色，NT$ 12,800。">
-<meta name="theme-color" content="#f3f3f3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='17' rx='6' fill='%231c1d1f'/%3E%3Crect x='6' y='25' width='20' height='2' rx='1' fill='%238d8f93'/%3E%3C/svg%3E">
+<title>低迴 DH-86　家用喇叭</title>
+<meta name="description" content="低迴 DH-86 家用喇叭。低頻下限 42 Hz，86 mm 單體，30 W 擴大機。三種顏色，NT$ 12,800。">
+<meta name="theme-color" content="#d9d9d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='17' rx='6' fill='%23161718'/%3E%3Crect x='6' y='25' width='20' height='2' rx='1' fill='%23ff4f00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@300;400;500&family=Albert+Sans:wght@300;400;500&display=swap">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-width:821px) and (min-aspect-ratio:6/5)"><link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:820px),(max-aspect-ratio:6/5)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700;900&family=Martian+Mono:wdth,wght@87.5,400;87.5,500;87.5,700&family=Doto:wght@700;900&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:821px)"><link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:820px)">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
 <header class="bar">
-  <a class="mark" href="#main">低迴</a>
-  <nav aria-label="頁內"><a href="#form">外型</a><a href="#listen">試聽</a><a href="#inside">構造</a><a href="#specs">規格</a></nav>
+  <a class="mark" href="#main"><b>低迴</b><span>DH-86</span><i class="led" aria-hidden="true"></i></a>
+  <nav aria-label="頁內"><a href="#form">外型</a><a href="#color">顏色</a><a href="#listen">試聽</a><a href="#inside">構造</a><a href="#specs">規格</a></nav>
   <button class="bagbtn" type="button" data-open aria-haspopup="dialog">購物袋<span class="n" data-count hidden></span></button>
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="shot hero">
-    <picture><source media="(max-width:820px),(max-aspect-ratio:6/5)" srcset="img/hero-m.webp" width="1000" height="1780"><img src="img/hero.webp" width="2000" height="1250" alt="石墨色的低迴喇叭，布面機身、側邊一條皮提帶" fetchpriority="high"></picture>
-    <div class="low">
+  <section class="hero">
+    <div class="id">
       <h1>低迴</h1>
+      <p class="kind">家用喇叭<span>DH-86</span></p>
       <p class="lead">小聲放，低音也在。</p>
-      <p class="act"><a class="btn" href="#color">選購</a><span class="price">NT$ 12,800</span></p>
+    </div>
+    <div class="big">
+      <p class="num"><b>42</b><span>Hz</span></p>
+      <p class="cap">低頻下限，−3 dB</p>
+    </div>
+    <dl class="keys">
+      <div><dt>單體</dt><dd>86<small>mm</small></dd></div>
+      <div><dt>擴大機</dt><dd>30<small>W</small></dd></div>
+      <div><dt>電池</dt><dd>12<small>小時</small></dd></div>
+      <div><dt>重量</dt><dd>1.9<small>kg</small></dd></div>
+    </dl>
+    <p class="act"><a class="btn" href="#color">選購</a><span class="price">NT$ 12,800</span></p>
+    <picture class="ph"><source media="(max-width:820px)" srcset="img/hero-m.webp" width="1000" height="1780"><img src="img/hero.webp" width="2000" height="1250" alt="石墨色的低迴喇叭，布面機身、側邊一條皮提帶" fetchpriority="high"></picture>
+    <div class="band">
+      <p><span>頻率響應</span><b>42 Hz 至 18 kHz</b></p>
+      <div class="rule" id="range" aria-hidden="true"></div>
     </div>
   </section>
 
   <section class="turn" id="form">
-    <div class="stage" id="stage" role="slider" tabindex="0" aria-label="旋轉喇叭" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="正面">
-      <img src="img/turn/00.webp" width="1200" height="900" alt="" draggable="false">
-      <canvas width="1200" height="900" aria-hidden="true"></canvas>
+    <div class="txt">
+      <h2><span class="ib">放在房間正中間</span><span class="ib">也好看</span></h2>
+      <p id="face" aria-live="polite">整圈同一塊布，四面都一樣完整。</p>
+      <dl class="dims"><div><dt>寬</dt><dd>196<small>mm</small></dd></div><div><dt>深</dt><dd>132<small>mm</small></dd></div><div><dt>高</dt><dd>134<small>mm</small></dd></div></dl>
+      <div class="seg" role="group" aria-label="看哪一面"><button type="button" data-face="0"><i></i>正面</button><button type="button" data-face="27"><i></i>提帶</button><button type="button" data-face="18"><i></i>接孔</button></div>
     </div>
+    <div class="view">
+      <div class="stage" id="stage" role="slider" tabindex="0" aria-label="旋轉喇叭" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="正面">
+        <img src="img/turn/00.webp" width="1200" height="900" alt="" draggable="false">
+        <canvas width="1200" height="900" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <p class="read" aria-hidden="true"><span>角度</span><output id="deg">000<i class="pd"></i></output></p>
     <div class="dial" id="dial" aria-hidden="true"></div>
-    <div class="row">
-      <div><h2>放在房間正中間也好看</h2><p id="face" aria-live="polite">整圈同一塊布，四面都一樣完整。</p></div>
-      <div class="seg" role="group" aria-label="看哪一面"><button type="button" data-face="0">正面</button><button type="button" data-face="27">提帶</button><button type="button" data-face="18">接孔</button></div>
-    </div>
   </section>
 
-  <section class="shot colors" id="color" data-c="g">
+  <section class="colors" id="color" data-c="g">
     <div class="pics"><img data-c="g" class="on" src="img/c-g.webp" width="1800" height="1125" alt="石墨色正面" loading="lazy"><img data-c="f" src="img/c-f.webp" width="1800" height="1125" alt="霜白色正面" loading="lazy"><img data-c="t" src="img/c-t.webp" width="1800" height="1125" alt="陶土紅正面" loading="lazy"></div>
-    <div class="low">
+    <div class="order">
       <h2 id="cname">石墨</h2>
-      <p class="lead" id="cdesc">深淺兩種灰紗混織，日常最耐看。</p>
+      <p id="cdesc">深淺兩種灰紗混織，日常最耐看。</p>
       <fieldset class="sw"><legend class="vh">顏色</legend><div>
         <label><input type="radio" name="c" value="g" checked><i class="g"></i><span>石墨</span></label>
         <label><input type="radio" name="c" value="f"><i class="f"></i><span>霜白</span></label>
         <label><input type="radio" name="c" value="t"><i class="t"></i><span>陶土紅</span></label></div>
       </fieldset>
-      <p class="act"><button class="btn" type="button" data-add>加入購物袋</button><span class="price">NT$ 12,800</span></p>
+      <dl class="slip">
+        <div><dt>型號</dt><dd>DH-86</dd></div>
+        <div><dt>運送</dt><dd>台灣本島免運</dd></div>
+        <div><dt>退貨</dt><dd>到貨 14 天內</dd></div>
+        <div class="tot"><dt>售價</dt><dd>NT$ 12,800</dd></div>
+      </dl>
+      <button class="btn wide" type="button" data-add>加入購物袋</button>
     </div>
   </section>
 
-  <section class="shot touch">
-    <picture><source media="(max-width:820px),(max-aspect-ratio:6/5)" srcset="img/top-m.webp" width="1000" height="1600"><img src="img/top.webp" width="1800" height="1125" alt="機身頂部的霧面玻璃，上面有一圈細刻度" loading="lazy"></picture>
-    <div class="high"><h2>音量畫一圈就好</h2><p class="lead"><span class="ib">手指沿著刻度滑動調大小聲，</span><span class="ib">點中間暫停。</span></p></div>
+  <section class="touch">
+    <picture><source media="(max-width:820px)" srcset="img/top-m.webp" width="1000" height="1600"><img src="img/top.webp" width="1800" height="1125" alt="機身頂部的霧面玻璃，上面有一圈細刻度，兩側是減號與加號" loading="lazy"></picture>
+    <div class="how">
+      <h2>音量畫一圈就好</h2>
+      <dl>
+        <div><dt>沿刻度滑一圈</dt><dd>音量</dd></div>
+        <div><dt>點中間</dt><dd>播放、暫停</dd></div>
+        <div><dt>點兩側的 − ＋</dt><dd>一次一格</dd></div>
+      </dl>
+    </div>
   </section>
 
   <section class="listen" id="listen">
-    <div class="pic"><img src="img/detail.webp" width="1355" height="1500" alt="布面織紋、金屬標牌與底環" loading="lazy"></div>
-    <div class="deck">
-      <div class="song">
-        <h2>〈晚一點〉</h2>
-        <p>電鋼琴、低音提琴、鼓刷，四十四秒。</p>
-      </div>
-      <div class="plot"><canvas id="plot" aria-hidden="true"></canvas><div class="hz" aria-hidden="true"><span style="--x:0">30</span><span style="--x:.185">100</span><span style="--x:.54">1k</span><span style="--x:.894">10k Hz</span></div></div>
-      <div class="play">
-        <button class="pp" id="pp" type="button" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5.2v13.6L19 12z"/><path class="b" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg></button>
-        <input id="seek" type="range" min="0" max="44" step="0.1" value="0" aria-label="播放位置">
-        <output id="clock">0:00</output>
-      </div>
-      <fieldset class="bass"><legend>低音</legend><div>
-        <label><input type="radio" name="b" value="light"><span>收斂</span></label><label><input type="radio" name="b" value="mid" checked><span>標準</span></label><label><input type="radio" name="b" value="deep"><span>飽滿</span></label></div>
-      </fieldset>
-      <p class="hint" id="hint">手機喇叭放不出最低的聲音，戴耳機差別最明顯。</p>
+    <div class="head">
+      <h2>低音分三段，<span class="ib">聽了再選</span></h2>
+      <p class="song"><b>〈晚一點〉</b>電鋼琴、低音提琴、鼓刷，四十四秒。</p>
     </div>
+    <div class="panel">
+      <div class="scope">
+        <div class="plot"><canvas id="plot" aria-hidden="true"></canvas><div class="db" id="dbax" aria-hidden="true"></div><div class="hz" id="hzax" aria-hidden="true"></div></div>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="vu"><canvas id="vu"></canvas><div class="lv" id="lvax"></div></div>
+        <p class="ch"><span>L</span><span>R</span></p>
+        <p class="pk"><span>峰值</span><output id="pk">--</output><small>dB</small></p>
+      </div>
+      <div class="ctl">
+        <div class="tr">
+          <button class="pp" id="pp" type="button" aria-label="播放"><i class="led" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5.2v13.6L19 12z"/><path class="b" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg></button>
+          <p class="time" aria-hidden="true"><output id="clock">0<i class="pc"></i>00</output><small>0:44</small></p>
+        </div>
+        <div class="sk">
+          <input id="seek" type="range" min="0" max="44" step="0.1" value="0" aria-label="播放位置">
+          <div class="sec" id="secax" aria-hidden="true"></div>
+        </div>
+        <fieldset class="bass"><legend>低音</legend>
+          <div class="sw3" id="sw3" data-v="mid">
+            <label><input type="radio" name="b" value="light"><span>收斂</span><small>−8 dB</small></label>
+            <label><input type="radio" name="b" value="mid" checked><span>標準</span><small>0 dB</small></label>
+            <label><input type="radio" name="b" value="deep"><span>飽滿</span><small>+5 dB</small></label>
+            <i class="slot" aria-hidden="true"><i class="thumb"></i></i>
+          </div>
+        </fieldset>
+        <div class="vol">
+          <span id="vollab">音量</span>
+          <div class="knob" id="vol" role="slider" tabindex="0" aria-labelledby="vollab" aria-valuemin="0" aria-valuemax="10" aria-valuenow="8"><i class="cap"></i></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="hint">手機喇叭放不出最低的聲音，戴耳機差別最明顯。</p>
   </section>
 
   <section class="inside" id="inside">
-    <div class="cover">
-      <img src="img/inside.webp" width="2000" height="1400" alt="喇叭拆開排列：玻璃、單體、磁鐵、腔體、外殼" loading="lazy">
-      <ul class="tags">
-        <li style="--x:73.2%;--y:16.6%;--w:19.8%"><b>觸控玻璃</b><span>霧面，不留指紋</span></li>
-        <li style="--x:67.4%;--y:25.2%;--w:34.4%"><b>單體</b><span>86 mm 紙盆，銅線圈</span></li>
-        <li style="--x:64.6%;--y:39.4%;--w:39.7%"><b>磁鐵</b><span>雙層鋼板夾鐵氧體</span></li>
-        <li style="--x:73.8%;--y:47.6%;--w:18.0%"><b>腔體</b><span>1.1 公升，肋條補強</span></li>
-        <li style="--x:76.0%;--y:60.2%;--w:10.3%"><b>外殼</b><span>織布、牛皮、鋁環</span></li>
-      </ul>
+    <div class="txt">
+      <h2>空間都留給低音</h2>
+      <p>機身裡面大半是空的。<br>低音需要空氣，不需要燈效。</p>
+      <p class="num"><b aria-hidden="true">1<i class="pp1"></i>1</b><span class="vh">1.1</span><span>公升</span></p>
+      <p class="cap">腔體容積</p>
     </div>
-    <div class="low"><h2>空間都留給低音</h2><p class="lead">機身裡面大半是空的。<br>低音需要空氣，不需要燈效。</p></div>
+    <div class="fig">
+      <div class="cover">
+        <img src="img/inside.webp" width="2000" height="1400" alt="喇叭拆開排列：玻璃、單體、磁鐵、腔體、外殼" loading="lazy">
+        <ul class="tags">
+          <li style="--x:73.2%;--y:16.6%;--w:19.8%"><b>觸控玻璃</b><span>霧面，不留指紋</span></li>
+          <li style="--x:67.4%;--y:25.2%;--w:34.4%"><b>單體</b><span>86 mm 紙盆，銅線圈</span></li>
+          <li style="--x:64.6%;--y:39.4%;--w:39.7%"><b>磁鐵</b><span>雙層鋼板夾鐵氧體</span></li>
+          <li style="--x:73.8%;--y:47.6%;--w:18.0%"><b>腔體</b><span>1.1 公升，肋條補強</span></li>
+          <li style="--x:76.0%;--y:60.2%;--w:10.3%"><b>外殼</b><span>織布、牛皮、鋁環</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="specs" id="specs">
-    <div class="side"><h2>規格</h2><p class="act"><button class="btn" type="button" data-add>加入購物袋</button><span class="price">NT$ 12,800</span></p><p class="small">台灣本島免運，到貨 14 天內可退。</p></div>
-    <dl>
-      <div><dt>尺寸</dt><dd>寬 19.6、深 13.2、高 13.4 公分</dd></div>
-      <div><dt>重量</dt><dd>1.9 公斤</dd></div>
-      <div><dt>單體</dt><dd>86 mm 全音域一顆</dd></div>
-      <div><dt>擴大機</dt><dd>30 W</dd></div>
-      <div><dt>連線</dt><dd>藍牙、Wi-Fi</dd></div>
-      <div><dt>接孔</dt><dd>電源、USB-C、<span class="ib">3.5 mm 音源輸入</span></dd></div>
-      <div><dt>電池</dt><dd>中等音量約 12 小時</dd></div>
-      <div><dt>盒內</dt><dd>喇叭、電源線、擦拭布</dd></div>
-    </dl>
+    <div class="side">
+      <h2>規格</h2>
+      <img src="img/detail.webp" width="1355" height="1500" alt="布面織紋、金屬標牌與底環" loading="lazy">
+      <p class="act"><button class="btn" type="button" data-add>加入購物袋</button><span class="price">NT$ 12,800</span></p>
+      <p class="small">台灣本島免運，到貨 14 天內可退。</p>
+    </div>
+    <div class="sheet-s">
+      <h3>聲音</h3>
+      <dl>
+        <div><dt>頻率響應</dt><dd>42 Hz 至 18 kHz<small>−3 dB</small></dd></div>
+        <div><dt>單體</dt><dd>86 mm 全音域，一顆</dd></div>
+        <div><dt>擴大機</dt><dd>30 W</dd></div>
+        <div><dt>低音三段</dt><dd>−8、0、+5 dB<small>115 Hz 以下</small></dd></div>
+        <div><dt>腔體</dt><dd>1.1 公升</dd></div>
+      </dl>
+      <h3>連接</h3>
+      <dl>
+        <div><dt>無線</dt><dd>藍牙、Wi-Fi</dd></div>
+        <div><dt>接孔</dt><dd>電源、USB-C、<span class="ib">3.5 mm 音源輸入</span></dd></div>
+        <div><dt>電池</dt><dd>約 12 小時<small>中等音量</small></dd></div>
+      </dl>
+      <h3>機身</h3>
+      <dl>
+        <div><dt>尺寸</dt><dd>196 × 132 × 134 mm<small>寬、深、高</small></dd></div>
+        <div><dt>重量</dt><dd>1.9 kg</dd></div>
+        <div><dt>外殼</dt><dd>織布、牛皮提帶、鋁環</dd></div>
+        <div><dt>盒內</dt><dd>喇叭、電源線、擦拭布</dd></div>
+      </dl>
+    </div>
   </section>
 </main>
-<footer><span>低迴</span><span>家用喇叭</span></footer>
+<footer><span><b>低迴</b>DH-86</span><span>家用喇叭</span></footer>
 
 <dialog id="bag" aria-labelledby="bagt">
   <div class="sheet">

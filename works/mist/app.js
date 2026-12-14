@@ -1,8 +1,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const S = [
-  { n: '初潮', t: '退潮後的石頭，曬了一個早上。', tone: '#3a281a', notes: [['海鹽', 0, .9], ['佛手柑', .2, 1], ['岩薔薇', 2.2, 1.4], ['鳶尾', 3.4, 1.5], ['漂流木', 6, 2.2], ['龍涎香', 8, 2.6]] },
-  { n: '苔徑', t: '雨停了，鞋底還帶著泥土。', tone: '#2b352f', notes: [['青草', 0, .8], ['黑胡椒', .4, 1.1], ['橡木苔', 2.4, 1.6], ['扁柏', 3.6, 1.6], ['岩蘭草', 6.2, 2.2], ['濕土', 8, 2.4]] },
-  { n: '暮色', t: '天黑以前，最後一點粉紅。', tone: '#392c30', notes: [['荔枝', 0, .9], ['粉紅胡椒', .3, 1], ['玫瑰', 2.4, 1.7], ['晚香玉', 3.8, 1.5], ['檀木', 6, 2.2], ['麝香', 8, 2.8]] },
+  { n: '初潮', t: '退潮後的石頭，曬了一個早上。', d: '先是鹹的，像剛上岸的皮膚；乾了以後，剩下木頭的暖。', k: '海鹽、佛手柑、漂流木', tone: '#3a281a', notes: [['海鹽', 0, .9], ['佛手柑', .2, 1], ['岩薔薇', 2.2, 1.4], ['鳶尾', 3.4, 1.5], ['漂流木', 6, 2.2], ['龍涎香', 8, 2.6]] },
+  { n: '苔徑', t: '雨停了，鞋底還帶著泥土。', d: '一開始很綠，有點辣，慢慢沉成潮濕的樹皮和土。', k: '青草、橡木苔、岩蘭草', tone: '#2b352f', notes: [['青草', 0, .8], ['黑胡椒', .4, 1.1], ['橡木苔', 2.4, 1.6], ['扁柏', 3.6, 1.6], ['岩蘭草', 6.2, 2.2], ['濕土', 8, 2.4]] },
+  { n: '暮色', t: '天黑以前，最後一點粉紅。', d: '荔枝的甜只停一下子，接著是玫瑰，最後貼著皮膚。', k: '荔枝、玫瑰、檀木', tone: '#392c30', notes: [['荔枝', 0, .9], ['粉紅胡椒', .3, 1], ['玫瑰', 2.4, 1.7], ['晚香玉', 3.8, 1.5], ['檀木', 6, 2.2], ['麝香', 8, 2.8]] },
 ]
 const Z = [['10 ml', 980], ['50 ml', 3200], ['100 ml', 4800]], nt = v => 'NT$' + v.toLocaleString('en-US'), root = document.documentElement
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } }
@@ -13,6 +13,9 @@ const pic = i => `<picture><source media="(max-width:820px),(max-aspect-ratio:1/
 $('.shots').innerHTML = pic(c)
 const radios = (box, list, name, on) => $(box).insertAdjacentHTML('beforeend', list.map((t, i) => `<label><input type="radio" name="${name}" value="${i}"${i === on ? ' checked' : ''}><span>${t}</span></label>`).join(''))
 radios('.scent', S.map(s => s.n), 'c', c); radios('.size', Z.map(s => s[0]), 'z', z)
+// 三支並列，點了就換上面那一瓶
+$('.three').innerHTML = S.map((s, i) => `<button class="card" type="button" data-i="${i}"><span class="ph"><img src="img/p${i}.webp" width="1000" height="1778" loading="lazy" alt=""></span><b>${s.n}</b><span class="d">${s.d}</span><span class="k">${s.k}</span></button>`).join('')
+$('.three').addEventListener('click', e => { const b = e.target.closest('.card'); if (!b) return; pick(+b.dataset.i); scrollTo({ top: 0 }) })
 // 其他兩款等首屏好了再載，切換才不用等
 const pics = { [c]: $('.shots picture') }
 const need = i => pics[i] ??= ($('.shots').insertAdjacentHTML('beforeend', pic(i)), $('.shots').lastElementChild)
@@ -20,6 +23,7 @@ addEventListener('load', () => setTimeout(() => S.forEach((_, i) => need(i)), 30
 
 async function pick(i, first) {
   c = i; root.dataset.c = i; $('meta[name=theme-color]').content = S[i].tone; $('.who h1').textContent = S[i].n; $('.who p').textContent = S[i].t; notes()
+  $$('.scent input')[i].checked = true; $$('.card').forEach((b, k) => b.setAttribute('aria-pressed', k === i))
   const p = need(i); if (!first) { history.replaceState(null, '', '#' + encodeURIComponent(S[i].n)); try { await $('img', p).decode() } catch { } if (c !== i) return }
   Object.values(pics).forEach(x => x.classList.toggle('on', x === p))
 }

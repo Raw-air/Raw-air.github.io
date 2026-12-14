@@ -4,83 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>晴日牙醫</title>
-<meta name="description" content="晴日牙醫診所。說說哪裡不舒服，選醫師和時間，線上掛號。">
-<meta name="theme-color" content="#b5c5ce">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5673'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fbfdfe'/%3E%3C/svg%3E">
+<meta name="description" content="晴日牙醫診所。今天有沒有看診、看診項目、醫師與門診表，線上掛號選時間。">
+<meta name="theme-color" content="#fff7e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffc935'/%3E%3Cpath d='M11.6 9c-2.700 0-4.400 2.200-4.400 4.900 0 3.300 1.600 4.900 2.200 8.200.5 2.700.8 4.900 2.400 4.900s1.400-3.800 2.500-5.400c.5-.8 2.700-.8 3.300 0 1.100 1.600.8 5.400 2.500 5.400s1.900-2.200 2.400-4.900c.5-3.300 2.200-4.900 2.200-8.200 0-2.700-1.600-4.900-4.400-4.900-1.900 0-2.700 1.100-4.400 1.100S13.500 9 11.600 9z' fill='%23fffdf7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=Figtree:wght@300;400&display=swap">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="preload" as="image" href="img/hero-m.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap">
+<link rel="preload" as="image" href="img/sun-m.webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
 
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-tooth" viewBox="0 0 56 56"><path d="M20 16c-5 0-8 4-8 9 0 6 3 9 4 15 1 5 1.500 9 4.500 9s2.500-7 4.500-10c1-1.500 5-1.500 6 0 2 3 1.500 10 4.500 10s3.500-4 4.500-9c1-6 4-9 4-15 0-5-3-9-8-9-3.500 0-5 2-8 2s-4.500-2-8-2z"/></symbol>
+  <symbol id="i-clean" viewBox="0 0 56 56"><use href="#i-tooth"/><path d="M46 4v10M41 9h10M8 9v6M5 12h6"/></symbol>
+  <symbol id="i-pain" viewBox="0 0 56 56"><use href="#i-tooth"/><circle cx="32" cy="28" r="4.800"/><path d="M32 28v.01" stroke-width="3.600"/></symbol>
+  <symbol id="i-root" viewBox="0 0 56 56"><use href="#i-tooth"/><path d="M22.500 26q5.500-3.500 11 0M23 27c-.5 6-1.500 11-2.500 16M33 27c.5 6 1.500 11 2.500 16"/></symbol>
+  <symbol id="i-kid" viewBox="0 0 56 56"><use href="#i-tooth"/><path d="M23 26v.01M33 26v.01" stroke-width="3.800"/><path d="M23.500 31.500q4.500 4 9 0M45 5l1.400 3.200 3.400.4-2.600 2.300.8 3.400-3-1.800-3 1.800.8-3.400-2.600-2.300 3.400-.4z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 56 56"><use href="#i-tooth"/><rect x="23" y="23" width="10" height="9" rx="2.500"/><path d="M5 27.500h18M33 27.500h18"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 56 56"><path d="M28 9c-11 0-19 7-19 16 0 5 2.500 9.500 6.500 12.500L13 47l9.500-5c1.800.4 3.600.6 5.500.6 11 0 19-7 19-16.600S39 9 28 9z"/><path d="M23.500 21.500c0-2.500 2-4.500 4.700-4.500s4.600 1.800 4.600 4.200c0 3.300-4.300 3.600-4.300 7M28.400 33.500v.01"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 56 56"><rect x="13" y="11" width="30" height="37" rx="5"/><path d="M22 11v-1a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v1M21 24h14M21 32h14M21 40h8"/></symbol>
+  <symbol id="i-look" viewBox="0 0 56 56"><circle cx="21" cy="20" r="11"/><path d="M29 28l5 5M34 33l13 13"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 56 56"><path d="M28 10c-11 0-19 6.500-19 15.500 0 5 2.500 9 6.500 12L13 46l9.500-5c1.800.4 3.600.6 5.500.6 11 0 19-6.600 19-16S39 10 28 10z"/><path d="M20 22h16M20 30h10"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.500s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+</svg>
+
 <div id="home">
   <header class="bar">
-    <a class="name" href="#top">晴日牙醫</a>
+    <a class="name" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffc935"/><path d="M11.600 9c-2.700 0-4.400 2.200-4.400 4.900 0 3.300 1.600 4.900 2.200 8.200.5 2.700.8 4.900 2.400 4.900s1.400-3.800 2.500-5.400c.5-.8 2.700-.8 3.300 0 1.100 1.600.8 5.400 2.500 5.400s1.900-2.200 2.400-4.900c.5-3.300 2.200-4.900 2.200-8.200 0-2.700-1.600-4.900-4.400-4.900-1.900 0-2.700 1.100-4.400 1.100S13.500 9 11.600 9z" fill="#fffdf7"/></svg>晴日牙醫</a>
     <nav aria-label="主選單">
-      <a href="#hours">看診時間</a>
-      <a href="#book" data-mine>掛號</a>
+      <a href="#care">看診項目</a>
+      <a href="#doctors">醫師</a>
+      <a href="#first">第一次來</a>
+      <a href="#faq">常見問題</a>
+      <a href="#hours">門診表</a>
     </nav>
+    <a class="btn sm" href="#book" data-mine>線上掛號</a>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-in">
-        <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero-m.webp" width="1080" height="1922"><img src="img/hero.webp" width="2200" height="1375" alt="白瓷燒成的臼齒雕塑，立在淺藍色的背景前" fetchpriority="high"></picture>
-        <div class="hero-t">
-          <h1>牙齒的事，<br>慢慢說。</h1>
-          <a class="btn" href="#book" data-mine>掛號</a>
+      <div class="hero-t">
+        <h1 id="now" aria-live="polite">牙齒的事，<br>慢慢說。</h1>
+        <div class="today" id="today" hidden>
+          <p id="date"></p>
+          <ul id="sess"></ul>
         </div>
+        <p class="lede">晴光路巷口的家庭牙醫。洗牙、補牙、小朋友第一次看牙，<span class="nb">先在線上選好時間，</span><span class="nb">到了不用等太久。</span></p>
+        <div class="cta">
+          <a class="btn" href="#book" data-mine>線上掛號</a>
+          <a class="btn alt" href="#care">看診項目</a>
+        </div>
+        <a class="where" href="#hours"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>晴光路 18 號，向陽公園對面</a>
+      </div>
+      <figure class="arch"><img src="img/sun-m.webp" width="1080" height="1922" alt="白瓷燒成的臼齒，立在天藍色的背景紙前，後面靠著一片漆成黃色的圓木板，像太陽" fetchpriority="high"></figure>
+    </section>
+
+    <section class="care" id="care">
+      <div class="head">
+        <h2>看診項目</h2>
+        <p>不確定要掛哪一科也沒關係，<span class="nb">說哪裡不舒服就好。</span></p>
+      </div>
+      <div class="plan" id="quick">
+        <table>
+          <thead><tr><th scope="col">項目</th><th scope="col">什麼情況來</th><th scope="col">會不會痛</th><th scope="col">大概多久、要來幾次</th><th scope="col">健保有沒有給付</th><td></td></tr></thead>
+          <tbody>
+            <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-clean"/></svg>洗牙</th><td data-q="什麼情況來"><b>半年沒洗了</b><span>刷牙會流血，或牙齒舔起來粗粗的。</span></td><td data-q="會不會痛"><b>多半只是痠</b><span>牙結石多的地方比較敏感，可以分兩次洗。</span></td><td data-q="大概多久、要來幾次"><b>約 30 分鐘</b><span>一次洗完。</span></td><td data-q="健保有沒有給付"><b>有給付</b><span>半年一次。</span></td><td class="act"><a class="go" href="#book/plan" data-k="clean" aria-label="掛號：洗牙">掛號</a></td></tr>
+            <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-pain"/></svg>蛀牙</th><td data-q="什麼情況來"><b>吃冰的、甜的會痠</b><span>牙齒上看得到黑點或小洞。</span></td><td data-q="會不會痛"><b>上了麻藥就不痛</b><span>很淺的小洞，連麻藥都不用打。</span></td><td data-q="大概多久、要來幾次"><b>約 40 分鐘</b><span>小洞一次補好。</span></td><td data-q="健保有沒有給付"><b>有給付</b><span>想用自費的材料，動手前會先講。</span></td><td class="act"><a class="go" href="#book/plan" data-k="pain" aria-label="掛號：蛀牙">掛號</a></td></tr>
+            <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-root"/></svg>根管治療</th><td data-q="什麼情況來"><b>不碰它也會抽痛</b><span>晚上痛到醒，或咬東西就痛。</span></td><td data-q="會不會痛"><b>過程有麻藥</b><span>回家一兩天咬起來會脹脹的。</span></td><td data-q="大概多久、要來幾次"><b>每次約 50 分鐘</b><span>通常來兩到三次。</span></td><td data-q="健保有沒有給付"><b>有給付</b><span>做完要套牙套的話，牙套是自費。</span></td><td class="act"><a class="go" href="#book/plan" data-k="root" aria-label="掛號：根管治療">掛號</a></td></tr>
+            <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-kid"/></svg>兒童牙科</th><td data-q="什麼情況來"><b>長第一顆牙就可以來</b><span>之後半年一次，檢查加塗氟。</span></td><td data-q="會不會痛"><b>第一次不痛</b><span>只坐坐椅子、數數牙齒。</span></td><td data-q="大概多久、要來幾次"><b>約 30 分鐘</b><span>一次。</span></td><td data-q="健保有沒有給付"><b>有給付</b><span>塗氟半年一次。</span></td><td class="act"><a class="go" href="#book/plan" data-k="kid" aria-label="掛號：兒童牙科">掛號</a></td></tr>
+            <tr><th scope="row"><svg class="ic" aria-hidden="true"><use href="#i-line"/></svg>矯正諮詢</th><td data-q="什麼情況來"><b>牙齒擠在一起、咬不正</b><span>想先知道要不要做。</span></td><td data-q="會不會痛"><b>不痛</b><span>只看咬合、拍照。</span></td><td data-q="大概多久、要來幾次"><b>約 40 分鐘</b><span>一次談完，回家想好再說。</span></td><td data-q="健保有沒有給付"><b>自費</b><span>費用當場算給您聽。</span></td><td class="act"><a class="go" href="#book/plan" data-k="line" aria-label="掛號：矯正諮詢">掛號</a></td></tr>
+          </tbody>
+        </table>
+        <a class="ask" href="#book"><svg class="ic" aria-hidden="true"><use href="#i-ask"/></svg><p><b>不知道該看哪一科</b><span>說說哪裡不舒服，<span class="nb">我們帶您到適合的門診。</span></span></p><span class="go">從這裡開始</span></a>
       </div>
     </section>
 
-    <section class="say">
-      <h2>先讓您看清楚，<br>再一起決定。</h2>
-      <p>檢查時，醫師會把看到的地方指給您看。<br class="w">要做什麼、來幾次、<span class="nb">多少錢，</span>動手之前都先說好。</p>
+    <section class="docs" id="doctors">
+      <div class="head">
+        <h2>醫師</h2>
+        <p>四位醫師固定看診，<span class="nb">每次來都找得到同一位。</span></p>
+      </div>
+      <ul class="people">
+        <li>
+          <span class="seal s-lin" aria-hidden="true">林</span>
+          <h3>林予安<small>院長</small></h3>
+          <p class="sp">蛀牙補牙、根管治療</p>
+          <p class="say">看到什麼都會指給您看，<span class="nb">問幾次都可以。</span></p>
+          <dl><dt>看診</dt><dd><span class="wk" role="img" aria-label="星期一、二、四、六"><b>一</b><b>二</b><i>三</i><b>四</b><i>五</i><b>六</b></span><span class="when">上午、下午、晚上</span></dd></dl>
+        </li>
+        <li>
+          <span class="seal s-zhou" aria-hidden="true">周</span>
+          <h3>周以恬<small>醫師</small></h3>
+          <p class="sp">兒童牙科、洗牙</p>
+          <p class="say">小朋友第一次來，<span class="nb">先玩椅子，</span><span class="nb">再數牙齒。</span></p>
+          <dl><dt>看診</dt><dd><span class="wk" role="img" aria-label="星期二、三、五、六"><i>一</i><b>二</b><b>三</b><i>四</i><b>五</b><b>六</b></span><span class="when">上午、下午、晚上</span></dd></dl>
+        </li>
+        <li>
+          <span class="seal s-ye" aria-hidden="true">葉</span>
+          <h3>葉景川<small>醫師</small></h3>
+          <p class="sp">根管治療、牙周</p>
+          <p class="say">痛到睡不著的那一種，<span class="nb">先來讓他看看。</span></p>
+          <dl><dt>看診</dt><dd><span class="wk" role="img" aria-label="星期二、四、六"><i>一</i><b>二</b><i>三</i><b>四</b><i>五</i><b>六</b></span><span class="when">下午、晚上</span></dd></dl>
+        </li>
+        <li>
+          <span class="seal s-xu" aria-hidden="true">許</span>
+          <h3>許書寧<small>醫師</small></h3>
+          <p class="sp">齒列矯正、兒童牙科</p>
+          <p class="say">先聽您想改善哪裡，<span class="nb">不急著裝。</span></p>
+          <dl><dt>看診</dt><dd><span class="wk" role="img" aria-label="星期一、三、五"><b>一</b><i>二</i><b>三</b><i>四</i><b>五</b><i>六</i></span><span class="when">上午、下午</span></dd></dl>
+        </li>
+      </ul>
     </section>
-    <figure class="wide" data-open>
-      <div><img src="img/mirror.webp" width="2000" height="1250" loading="lazy" alt="不鏽鋼托盤上的口鏡，鏡面裡映著一顆白牙"></div>
-    </figure>
 
-    <section class="pair">
-      <figure><img src="img/macro.webp" width="1500" height="1500" loading="lazy" alt="臼齒咬合面的近照，看得見牙尖之間的溝紋"></figure>
-      <div>
-        <h2>能留的牙，<br>先留著。</h2>
-        <p>一顆臼齒有四、五個牙尖，中間的溝最容易<span class="nb">藏東西，</span>也最常<span class="nb">從這裡</span><span class="nb">開始壞。</span></p>
-        <p>半年來看一次，多半洗一洗就好。</p>
+    <section class="first" id="first">
+      <div class="bring">
+        <h2>第一次來，<br>帶這些就好</h2>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><b>健保卡</b></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><b>平常在吃的藥</b><span>藥袋或藥單都可以</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><b>舊的假牙、維持器</b><span>有的話一起帶來</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><b>兒童健康手冊</b><span>小朋友看牙才需要</span></li>
+        </ul>
+        <p class="fee">掛號費 150 元，健保部分負擔 50 元。<br>需要自費的項目，<span class="nb">動手之前一定先講價錢。</span></p>
+      </div>
+      <ol class="visit">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-desk"/></svg><h3>先到櫃台</h3><p>說名字或看診號碼，<span class="nb">填一張基本資料。</span><span class="nb">提早十分鐘到就可以。</span></p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-look"/></svg><h3>醫師看一遍</h3><p>先整口檢查，<span class="nb">需要時拍一張 X 光片。</span><span class="nb">第一次多半只檢查，</span><span class="nb">不急著做。</span></p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-talk"/></svg><h3>講清楚再動手</h3><p><span class="nb">看到什麼、要做什麼、</span><span class="nb">來幾次、多少錢，</span><span class="nb">都說完，</span><span class="nb">您點頭才開始。</span></p></li>
+      </ol>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="head">
+        <h2>常見問題</h2>
+        <p>躺上椅子之前，<span class="nb">大家最常問的幾件事。</span></p>
+      </div>
+      <div class="qa">
+        <details open><summary>洗牙會痛嗎？</summary><div><p>大部分的人只覺得痠痠的。牙結石比較多、牙齦正在發炎的地方會比較敏感，躺下來之前先說一聲，醫師會放慢，或是分兩次洗。</p></div></details>
+        <details><summary>打麻藥會不會痛？</summary><div><p>打之前會先塗一層表面麻藥，等它作用了才下針，多數人只感覺到一點脹。怕針的話直接講，我們遇過很多。</p></div></details>
+        <details><summary>蛀牙一定要抽神經嗎？</summary><div><p>不一定。蛀得淺，補起來就好；蛀到神經、牙齒自己會抽痛，才需要根管治療。要做之前，會先給您看 X 光片再決定。</p></div></details>
+        <details><summary>小朋友幾歲可以來看牙？</summary><div><p>長第一顆牙就可以來。第一次通常只是坐坐椅子、數數牙齒、塗氟，讓他知道這裡不可怕。</p></div></details>
+        <details><summary>可以用健保嗎？自費會先說嗎？</summary><div><p>洗牙、補牙、根管、拔牙，健保大多有給付，只收掛號費和部分負擔。需要自費的項目，動手之前一定先講價錢，可以回家想好再決定。</p></div></details>
+        <details><summary>臨時牙痛，沒掛號可以直接去嗎？</summary><div><p>可以，到櫃台說一聲，會排在有掛號的人中間，需要等一下。臉腫起來、發燒，或嘴巴張不開，請不要等，直接去醫院急診。</p></div></details>
+        <details><summary>一次要看多久？</summary><div><p>洗牙大約 30 分鐘，補牙 40 分鐘上下。根管通常要來兩到三次，每次結束前會先跟您說下一次做什麼。</p></div></details>
       </div>
     </section>
 
     <section class="hours" id="hours">
-      <h2>看診時間</h2>
-      <div class="hrs">
-        <p class="now" id="now" aria-live="polite"></p>
+      <div class="head">
+        <h2>門診表</h2>
+        <p>星期六晚上和星期日休息。<span class="nb">國定假日照表看診。</span></p>
+      </div>
+      <div class="sheet">
         <table>
-          <thead><tr><td></td><th scope="col">上午</th><th scope="col">下午</th><th scope="col">晚上</th></tr></thead>
+          <thead><tr><td></td><th scope="col" data-d="1"><span>星期</span>一</th><th scope="col" data-d="2"><span>星期</span>二</th><th scope="col" data-d="3"><span>星期</span>三</th><th scope="col" data-d="4"><span>星期</span>四</th><th scope="col" data-d="5"><span>星期</span>五</th><th scope="col" data-d="6"><span>星期</span>六</th><th scope="col" data-d="0"><span>星期</span>日</th></tr></thead>
           <tbody>
-            <tr><th scope="row">星期一到五</th><td>9:00 到 12:00</td><td>2:00 到 5:30</td><td>6:30 到 9:00</td></tr>
-            <tr><th scope="row">星期六</th><td>9:00 到 12:00</td><td>2:00 到 5:30</td><td class="off">休息</td></tr>
-            <tr><th scope="row">星期日</th><td class="off" colspan="3">休息</td></tr>
+            <tr><th scope="row">上午<small>9:00 到 12:00</small></th>
+              <td data-d="1"><i class="s-lin">林</i><i class="s-xu">許</i></td><td data-d="2"><i class="s-lin">林</i><i class="s-zhou">周</i></td><td data-d="3"><i class="s-zhou">周</i><i class="s-xu">許</i></td><td data-d="4"><i class="s-lin">林</i></td><td data-d="5"><i class="s-zhou">周</i><i class="s-xu">許</i></td><td data-d="6"><i class="s-lin">林</i><i class="s-zhou">周</i></td><td data-d="0" class="off">休</td></tr>
+            <tr><th scope="row">下午<small>2:00 到 5:30</small></th>
+              <td data-d="1"><i class="s-lin">林</i><i class="s-xu">許</i></td><td data-d="2"><i class="s-lin">林</i><i class="s-zhou">周</i><i class="s-ye">葉</i></td><td data-d="3"><i class="s-zhou">周</i><i class="s-xu">許</i></td><td data-d="4"><i class="s-lin">林</i><i class="s-ye">葉</i></td><td data-d="5"><i class="s-zhou">周</i><i class="s-xu">許</i></td><td data-d="6"><i class="s-lin">林</i><i class="s-zhou">周</i><i class="s-ye">葉</i></td><td data-d="0" class="off">休</td></tr>
+            <tr><th scope="row">晚上<small>6:30 到 9:00</small></th>
+              <td data-d="1"><i class="s-lin">林</i></td><td data-d="2"><i class="s-lin">林</i><i class="s-zhou">周</i><i class="s-ye">葉</i></td><td data-d="3"><i class="s-zhou">周</i></td><td data-d="4"><i class="s-lin">林</i><i class="s-ye">葉</i></td><td data-d="5"><i class="s-zhou">周</i></td><td data-d="6" class="off">休</td><td data-d="0" class="off">休</td></tr>
           </tbody>
         </table>
-        <p class="note">第一次來，請帶健保卡。<br>平常有在吃藥的，藥袋也一起帶來。</p>
+        <p class="legend"><span><i class="s-lin">林</i>林予安</span><span><i class="s-zhou">周</i>周以恬</span><span><i class="s-ye">葉</i>葉景川</span><span><i class="s-xu">許</i>許書寧</span></p>
+      </div>
+      <div class="find">
+        <div>
+          <h3 class="addr">晴光路 18 號</h3>
+          <p>向陽公園正對面，轉角早餐店的隔壁。<span class="nb">騎樓可以停機車，</span>開車請停公園地下停車場，<span class="nb">走過來一分鐘。</span></p>
+          <p>門口沒有階梯，<span class="nb">輪椅和娃娃車可以直接推進來。</span></p>
+        </div>
+        <svg class="map" viewBox="0 0 560 340" role="img" aria-label="晴日牙醫在晴光路上，向陽公園的正對面，早餐店隔壁">
+          <rect width="560" height="340" rx="28" fill="#fdeec4"/>
+          <path d="M-10 196h580M372-10v360" stroke="#fffdf7" stroke-width="46" stroke-linecap="round"/>
+          <path d="M-10 196h580M372-10v360" stroke="#f1dba2" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round"/>
+          <rect x="36" y="32" width="296" height="124" rx="24" fill="#cfe6f6"/>
+          <g fill="none" stroke="#1f3b54" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="84" cy="80" r="17"/><path d="M84 97v22"/><circle cx="286" cy="112" r="14"/><path d="M286 126v16"/><circle cx="246" cy="64" r="11"/><path d="M246 75v14"/>
+            <rect x="418" y="244" width="110" height="64" rx="14"/><rect x="418" y="40" width="110" height="112" rx="14"/>
+            <rect x="120" y="240" width="96" height="68" rx="14"/>
+          </g>
+          <rect x="236" y="240" width="116" height="68" rx="14" fill="#ffc935"/>
+          <circle cx="294" cy="226" r="9" fill="#1f3b54"/><circle cx="294" cy="226" r="3.500" fill="#ffc935"/>
+          <g font-size="22" font-weight="500" fill="#1f3b54" text-anchor="middle">
+            <text x="170" y="100">向陽公園</text><text x="168" y="282">早餐店</text><text x="473" y="282">藥局</text><text x="473" y="102">國小</text>
+            <text x="294" y="282" font-weight="800">晴日牙醫</text>
+            <text class="rd" x="66" y="202" fill="#7a6a3c" font-size="18">晴光路</text><text class="rd" x="372" y="330" fill="#7a6a3c" font-size="18" writing-mode="vertical-rl" transform="translate(0 -62)">和風街</text>
+          </g>
+        </svg>
       </div>
     </section>
 
     <section class="end">
-      <h2>哪裡不舒服？</h2>
-      <ul id="quick"></ul>
+      <div>
+        <h2>牙齒的事，<br>慢慢說。</h2>
+        <a class="btn" href="#book" data-mine>線上掛號</a>
+      </div>
+      <i class="sunup" aria-hidden="true"></i>
     </section>
   </main>
 
-  <footer><span>晴日牙醫診所</span><a href="#top">回到最上面</a></footer>
+  <footer>
+    <p><b>晴日牙醫診所</b>晴光路 18 號</p>
+    <p>星期一到五　上午 9:00 到晚上 9:00<br>星期六　上午 9:00 到下午 5:30</p>
+    <a href="#top">回到最上面</a>
+  </footer>
 </div>
 
 <div id="booking" hidden>
-  <aside aria-hidden="true"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/hero.webp" alt=""></picture></aside>
+  <aside aria-hidden="true"><img src="img/sun-m.webp" alt=""></aside>
   <div class="desk">
     <header><button class="back" type="button" id="back">上一步</button><p id="step"></p><a class="leave" href="#top">離開</a></header>
     <main id="panel" tabindex="-1"></main>

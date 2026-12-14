@@ -1,17 +1,17 @@
 'use strict'
 const $ = (q, e = document) => e.querySelector(q), KEY = 'qingri-clinic', calm = matchMedia('(prefers-reduced-motion:reduce)')
 const WHY = {
-  pain: { t: '牙齒痛', s: '會痠、會抽痛、咬東西會痛', cat: '一般牙科', min: 40, p: '第一次會先檢查，需要時拍一張 <span class="nb">X 光片</span>，醫師再跟您說接下來怎麼做。', w: '臉腫起來、發燒，或嘴巴張不開，請不要等，直接去醫院急診。', d: ['lin', 'zhou'] },
-  clean: { t: '想洗牙', s: '定期洗牙，或牙齦容易流血', cat: '洗牙與牙周', min: 30, p: '洗牙前會先看牙齦。怕痠的話，躺下來之前跟醫師說一聲。', d: ['lin', 'zhou', 'ye'] },
-  miss: { t: '缺牙', s: '牙齒掉了，或假牙不合', cat: '假牙與植牙', min: 50, p: '第一次只檢查和討論，不會當天就做。有舊的假牙，請一起帶來。', d: ['ye', 'lin'] },
-  line: { t: '想變整齊', s: '暴牙、牙縫大、咬不合', cat: '齒列矯正', min: 40, p: '第一次先看咬合，聽您想改善的地方。要不要做，可以回家想好再決定。', d: ['xu'] },
+  clean: { t: '想洗牙', s: '定期洗牙，或牙齦容易流血', cat: '洗牙', min: 30, p: '洗牙前會先看牙齦。怕痠的話，躺下來之前跟醫師說一聲。', d: ['lin', 'zhou', 'ye'] },
+  pain: { t: '牙齒痠、有洞', s: '吃冰的會痠、會卡東西、補的掉了', cat: '蛀牙補牙', min: 40, p: '第一次會先檢查，需要時拍一張 <span class="nb">X 光片</span>。小洞多半當天就能補好。', d: ['lin', 'zhou'] },
+  root: { t: '牙齒抽痛', s: '自己會痛、咬了會痛、痛到睡不著', cat: '根管治療', min: 50, p: '第一次先止痛，拍一張 <span class="nb">X 光片</span>確定是哪一顆。通常要來兩到三次。', w: '臉腫起來、發燒，或嘴巴張不開，請不要等，直接去醫院急診。', d: ['ye', 'lin'] },
   kid: { t: '小朋友看牙', s: '十二歲以下', cat: '兒童牙科', min: 30, p: '第一次先坐坐看椅子，再數一數牙齒。請帶健保卡和兒童健康手冊。', d: ['zhou', 'xu'] },
+  line: { t: '想變整齊', s: '暴牙、牙縫大、咬不合', cat: '矯正諮詢', min: 40, p: '第一次先看咬合，聽您想改善的地方。要不要做，可以回家想好再決定。', d: ['xu'] },
 }
 const DOC = {
   lin: { n: '林予安', r: 1, day: [1, 2, 4, 6], s: '星期一、二、四、六' },
   zhou: { n: '周以恬', r: 2, day: [2, 3, 5, 6], s: '星期二、三、五、六' },
-  ye: { n: '葉景川', r: 3, day: [2, 4, 6], s: '星期二、四、六' },
-  xu: { n: '許書寧', r: 4, day: [1, 3, 5], s: '星期一、三、五' },
+  ye: { n: '葉景川', r: 3, day: [2, 4, 6], no: '上午', s: '星期二、四、六，下午和晚上' },
+  xu: { n: '許書寧', r: 4, day: [1, 3, 5], no: '晚上', s: '星期一、三、五，上午和下午' },
 }
 const PART = [['上午', ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30']], ['下午', ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30']], ['晚上', ['18:30', '19:00', '19:30', '20:00', '20:30']]]
 const ALL = PART.flatMap(p => p[1]), WK = '日一二三四五六'
@@ -24,7 +24,7 @@ const near = s => { const n = Math.round((day(s) - day(iso(new Date()))) / 864e5
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return (h ^ h >>> 15) >>> 0 }
 const mine = (id, date, t) => ticket && ticket.id === id && ticket.date === date && ticket.time === t
 const open = (id, date, t) => {
-  const w = day(date).getDay(), now = new Date(); if (!DOC[id].day.includes(w) || (w === 6 && partOf(t) === '晚上')) return null
+  const w = day(date).getDay(), now = new Date(); if (!DOC[id].day.includes(w) || (w === 6 && partOf(t) === '晚上') || DOC[id].no === partOf(t)) return null
   if (date === iso(now) && mins(t) < now.getHours() * 60 + now.getMinutes() + 30) return null
   if (mine(id, date, t)) return false
   const h = hash(id + date + t) % 100, whole = hash(date + id) % 9 === 0; return !whole && h >= (near(date) ? 62 : 40)
@@ -44,10 +44,10 @@ const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
 
 /* 每一頁只問一件事 */
 const ORDER = ['why', 'plan', 'doctor', 'date', 'time', 'you']
-const rows = a => `<div class="rows">${a.map(([v, t, s, o = {}]) => `<button type="button" class="row${o.side ? ' side' : ''}${o.on ? ' on' : ''}" data-v="${v}"${o.off ? ' disabled' : ''}><b>${t}</b><span>${s}</span></button>`).join('')}</div>`
+const rows = a => `<div class="rows">${a.map(([v, t, s, o = {}]) => `<button type="button" class="row${o.on ? ' on' : ''}" data-v="${v}"${o.off ? ' disabled' : ''}>${o.i ? `<svg class="ic" aria-hidden="true"><use href="#i-${o.i}"/></svg>` : ''}<b>${t}</b><span>${s}</span></button>`).join('')}</div>`
 const V = {
-  why: () => [`<h1 tabindex="-1">哪裡不舒服？</h1>${rows(Object.entries(WHY).map(([k, w]) => [k, w.t, w.s, { on: d.why === k }]))}`, v => { if (d.why !== v) d = { why: v }; go('plan') }],
-  plan: () => { const w = WHY[d.why]; return [`<h1 tabindex="-1">建議掛<br>${w.cat}</h1><p>大約 ${w.min} 分鐘。</p><p class="warn">${w.p}</p>${w.w ? `<p class="warn"><strong style="font-weight:400;color:#8c2d1f">${w.w}</strong></p>` : ''}<div class="acts"><button type="button" class="btn" data-v="ok">選醫師</button></div><p class="small">這是掛號的建議，實際狀況由醫師看過再判斷。</p>`, () => go('doctor')] },
+  why: () => [`<h1 tabindex="-1">哪裡不舒服？</h1>${rows(Object.entries(WHY).map(([k, w]) => [k, w.t, w.s, { on: d.why === k, i: k }]))}`, v => { if (d.why !== v) d = { why: v }; go('plan') }],
+  plan: () => { const w = WHY[d.why]; return [`<h1 tabindex="-1">建議掛<br>${w.cat}</h1><p>大約 ${w.min} 分鐘。</p><p class="warn">${w.p}</p>${w.w ? `<p class="warn red">${w.w.replace(/[^，]+[，。]?/g, nb)}</p>` : ''}<div class="acts"><button type="button" class="btn" data-v="ok">選醫師</button></div><p class="small">這是掛號的建議，實際狀況由醫師看過再判斷。</p>`, () => go('doctor')] },
   doctor: () => { const w = WHY[d.why]; return [`<h1 tabindex="-1">想給哪位醫師看？</h1><p class="sub">${w.cat}</p>${rows([...w.d.map(i => [i, DOC[i].n + ' 醫師', DOC[i].s, { on: d.doc === i }]), ...(w.d.length > 1 ? [['any', '都可以', '時間比較多', { on: d.doc === 'any' }]] : [])])}`, v => { d.doc = v; delete d.date; delete d.time; go('date') }] },
   date: () => [`<h1 tabindex="-1">${d.edit ? '改到哪一天？' : '哪一天方便？'}</h1><p class="sub">${who(d.doc)}</p>${rows(days().map(([s, n]) => [s, `${sayDay(s)} ${week(s)}`, n ? `${near(s) ? near(s) + '，' : ''}還有 ${n} 個時間` : '已滿', { off: !n, on: d.date === s }]))}`, v => { d.date = v; delete d.time; go('time') }],
   time: () => [`<h1 tabindex="-1">幾點過來？</h1><p class="sub">${sayDay(d.date)} ${week(d.date)}，${who(d.doc)}</p>${PART.map(([n, ts]) => { const b = ts.map(t => [t, slot(d.date, t)]).filter(x => x[1] !== null); return b.length ? `<section class="part"><h2>${n}</h2><div class="times">${b.map(([t, s]) => { const m = ticket && docs().some(i => mine(i, d.date, t)) && !s; return `<button type="button" class="t${d.time === t ? ' on' : ''}" data-v="${t}"${s ? '' : ' disabled'}>${clock(t)}${s ? '' : `<small>${m ? '目前的' : '已滿'}</small>`}</button>` }).join('')}</div></section>` : '' }).join('')}`, v => {
@@ -57,10 +57,10 @@ const V = {
   }],
   you: () => [`<h1 tabindex="-1">留個稱呼，<br>就掛好了。</h1><p class="sub">${when(d)}，${who(d.id)}</p>
     <form novalidate><div class="f"><label for="nm">怎麼稱呼您</label><input id="nm" autocomplete="name" maxlength="12" value="${esc(d.name || '')}" aria-describedby="nm-e"><p class="err" id="nm-e" role="alert"></p></div>
-    <div class="f" style="margin-top:8px"><label for="tel">手機號碼後四碼</label><input id="tel" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(d.tel || '')}" aria-describedby="tel-e"><p class="err" id="tel-e" role="alert"></p></div>
-    <button class="btn" style="margin-top:12px">完成掛號</button></form>`],
-  done: () => { const k = ticket, w = WHY[k.why]; return [`<h1 tabindex="-1">${flash || `${esc(k.name)}，掛好了。`}</h1><p class="lead">您的看診號碼</p><p class="no" aria-label="看診號碼 ${number(k)} 號"><b>${number(k)}</b><span>號</span></p>
-    <dl class="facts"><div><dt>時間</dt><dd>${when(k)}</dd></div><div><dt>醫師</dt><dd>${nb(DOC[k.id].n + '醫師，')}${nb(`第 ${DOC[k.id].r} 診間`)}</dd></div><div><dt>門診</dt><dd>${nb(w.cat + '，')}${nb(`約 ${w.min} 分鐘`)}</dd></div></dl>
+    <div class="f"><label for="tel">手機號碼後四碼</label><input id="tel" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(d.tel || '')}" aria-describedby="tel-e"><p class="err" id="tel-e" role="alert"></p></div>
+    <button class="btn">完成掛號</button></form>`],
+  done: () => { const k = ticket, w = WHY[k.why]; return [`<h1 tabindex="-1">${flash || `${esc(k.name)}，掛好了。`}</h1><div class="slip"><p class="no" aria-label="看診號碼 ${number(k)} 號"><span>看診號碼</span><b>${number(k)}</b><span>號</span></p>
+    <dl class="facts"><div><dt>時間</dt><dd>${when(k)}</dd></div><div><dt>醫師</dt><dd>${nb(DOC[k.id].n + '醫師，')}${nb(`第 ${DOC[k.id].r} 診間`)}</dd></div><div><dt>門診</dt><dd>${nb(w.cat + '，')}${nb(`約 ${w.min} 分鐘`)}</dd></div></dl></div>
     <p class="warn">請提早 10 分鐘到，跟櫃台說號碼就可以。</p>
     <div class="acts"><button type="button" class="btn" data-v="edit">改時間</button><button type="button" class="btn alt" data-v="ics">加到行事曆</button><button type="button" class="btn alt" data-v="drop">取消掛號</button></div>`, v => {
       if (v === 'ics') return ics(k)
@@ -87,7 +87,7 @@ const back = { plan: 'why', doctor: 'plan', date: 'doctor', time: 'date', you: '
 
 function draw(s) {
   const [html, pick] = V[s](), p = $('#panel'); p.innerHTML = html; cur = s; scrollTo({ top: 0, behavior: 'instant' })
-  const i = ORDER.indexOf(s); $('#step').textContent = i < 0 || d.edit ? (d.edit ? '改時間' : '') : `第 ${i + 1} 步，共 6 步`
+  const i = ORDER.indexOf(s); book.style.setProperty('--n', i + 1); book.toggleAttribute('data-edit', !!d.edit || i < 0); $('#step').textContent = i < 0 || d.edit ? (d.edit ? '改時間' : '') : `第 ${i + 1} 步，共 6 步`
   const b = $('#back'); b.style.visibility = back[s] ? '' : 'hidden'; b.textContent = d.edit && s === 'date' ? '不改了' : '上一步'; $('.leave').textContent = s === 'done' || s === 'gone' ? '回首頁' : '離開'
   let busy = false
   p.onclick = e => { const t = e.target.closest('[data-v]'); if (!t || t.disabled || busy || !pick) return; const v = t.dataset.v; if (!t.matches('.row,.t')) return pick(v); busy = true; p.querySelectorAll('.on').forEach(x => x.classList.remove('on')); t.classList.add('on'); setTimeout(() => pick(v), 220) }
@@ -125,16 +125,20 @@ function route() {
   if (!moved && !inBook) return
   moved && document.startViewTransition && !calm.matches && ready ? document.startViewTransition(swap) : swap()
 }
-const label = () => document.querySelectorAll('[data-mine]').forEach(a => a.textContent = ticket ? '我的掛號' : '掛號')
+const label = () => document.querySelectorAll('[data-mine]').forEach(a => a.textContent = ticket ? '我的掛號' : '線上掛號')
 $('#back').onclick = () => { if (d.edit && cur === 'date') { d = {}; return go('done', true) } go(back[cur]) }
-$('#quick').className = 'rows'; $('#quick').innerHTML = Object.entries(WHY).map(([k, w]) => `<li><a class="row" href="#book/plan" data-k="${k}"><b>${w.t}</b><span>${w.s}</span></a></li>`).join('')
-$('#quick').onclick = e => { const a = e.target.closest('a'); if (!a || ticket) return; if (d.why !== a.dataset.k) d = { why: a.dataset.k }; keep() }
+$('#quick').onclick = e => { const a = e.target.closest('a[data-k]'); if (!a || ticket) return; if (d.why !== a.dataset.k) d = { why: a.dataset.k }; keep() }
 
-// 現在有沒有看診
+// 現在有沒有看診：大標題、今天三個時段、門診表上今天那一欄
+const SES = [[540, 720, '上午', '9:00 到 12:00', '中午 12:00', '上午 9:00'], [840, 1050, '下午', '2:00 到 5:30', '下午 5:30', '下午 2:00'], [1110, 1260, '晚上', '6:30 到 9:00', '晚上 9:00', '晚上 6:30']]
 function now() {
-  const n = new Date(), w = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), S = w ? [[540, 720, '12:00'], [840, 1050, '下午 5:30'], ...(w < 6 ? [[1110, 1260, '晚上 9:00']] : [])] : [], on = S.find(s => m >= s[0] && m < s[1]), nx = S.find(s => m < s[0])
-  const say = on ? `現在看診中，看到${on[2] === '12:00' ? '中午' : ''}${on[2].startsWith('1') ? ' ' : ''}${on[2]}。` : nx ? `現在休息，${{ 540: '上午 9:00', 840: '下午 2:00', 1110: '晚上 6:30' }[nx[0]]} 開始看診。` : w ? `今天看完了，${w === 6 ? '星期一' : '明天'}上午 9:00 開始看診。` : '今天休息，明天上午 9:00 開始看診。'
-  $('#now').innerHTML = say.replace(/[^，]+[，。]?/g, nb)
+  const n = new Date(), w = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), has = s => w > 0 && !(w === 6 && s[2] === '晚上'), on = SES.find(s => has(s) && m >= s[0] && m < s[1]), nx = SES.find(s => has(s) && m < s[0])
+  const say = on ? ['現在看診中，', `看到${on[4]}。`] : nx ? ['現在休息，', `${nx[5]} 開始看診。`] : [w ? '今天看完了，' : '今天休息，', `${w === 6 ? '星期一' : '明天'}上午 9:00 見。`]
+  const html = say.map(x => `<span>${x}</span>`).join(''), h = $('#now'); if (h.innerHTML !== html) h.innerHTML = html
+  $('#date').textContent = `今天 ${n.getMonth() + 1} 月 ${n.getDate()} 日 星期${WK[w]}`
+  const list = SES.map(s => { const c = !has(s) ? 'off' : s === on ? 'cur' : m >= s[1] ? 'past' : ''; return `<li class="${c}"><b>${s[2]}${{ cur: '<em>看診中</em>', past: '<em>結束了</em>', off: '' }[c] || ''}</b><span>${c === 'off' ? '休息' : s[3]}</span></li>` }).join(''), ul = $('#sess'); if (ul.innerHTML !== list) ul.innerHTML = list
+  $('#today').hidden = false
+  document.querySelectorAll('.sheet [data-d]').forEach(c => c.classList.toggle('today', +c.dataset.d === w))
 }
 now(); setInterval(now, 60000); label()
 let ready = false

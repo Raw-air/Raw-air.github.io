@@ -4,39 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>進出｜倉庫管理系統</title>
-<meta name="description" content="進貨、出貨、盤點記在同一本帳，快缺貨的排在最前面。">
-<meta name="theme-color" content="#c3c5c8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2f2ef'/%3E%3Crect width='32' height='9' fill='%231b3b74'/%3E%3Cpath d='M6 15v11M10 15v11M15 15v11M18 15v11M24 15v11' stroke='%2317191b' stroke-width='2.4'/%3E%3C/svg%3E">
+<meta name="description" content="快見底的排在最前面，每一箱都有儲位，每一筆進出都留著時間和去處。">
+<meta name="theme-color" content="#cfad80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231b1c1e'/%3E%3Crect x='3' y='3' width='26' height='26' fill='%23f5b800'/%3E%3Cpath d='M8 9v14M11.5 9v14M16 9v14M19 9v14M24 9v14' stroke='%231b1c1e' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chiron+Hei+HK:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#overview">直接進入系統</a>
 
-<header class="hero">
-  <picture class="hero-pic">
-    <source media="(max-aspect-ratio: 3/4)" srcset="img/hero-m.webp" width="1000" height="1780">
-    <img src="img/hero.webp" width="2400" height="1500" alt="四個牛皮紙箱整齊疊在淺灰色背景前，箱上貼著條碼標籤" fetchpriority="high">
-  </picture>
-  <div class="hero-bar"><span class="word">進出</span></div>
-  <div class="hero-text">
-    <h1><span>進多少，</span><span>出多少，</span><span>剩多少。</span></h1>
-    <div class="hero-sub">
-      <p><span>進貨、出貨、盤點，</span><span>記在同一本帳。</span></p>
-      <a class="btn" href="#overview">進入系統</a>
+<header class="top" id="top">
+  <div class="top-bar">
+    <a class="sign" href="#top" data-top><b>進出</b><span>倉庫管理系統</span></a>
+    <nav class="top-nav" aria-label="本頁">
+      <a href="#overview">系統</a>
+      <a href="#where" data-go>儲位</a>
+      <a href="#trail" data-go>紀錄</a>
+      <a href="#floor" data-go>現場</a>
+    </nav>
+  </div>
+  <div class="top-body">
+    <div class="top-l">
+      <h1><span class="cn">進多少<i>，</i>出多少<i>，</i></span><span class="cn">剩多少。</span></h1>
+      <p><span>快見底的排在最前面，</span><span>每一箱都有儲位，</span><span>每一筆都記得是誰、什麼時候動的。</span></p>
+    </div>
+    <div class="tag">
+      <a href="#overview"><span>今天該補哪幾項</span><b id="k-low"></b></a>
+      <a href="#items"><span>哪一箱在哪一格</span><b id="k-loc"></b></a>
+      <a href="#log"><span>誰在什麼時候動過</span><b id="k-last"></b></a>
+      <div class="tag-f"><div class="code" id="k-bc"></div><p id="k-day"></p></div>
     </div>
   </div>
+  <div class="tape" aria-hidden="true"></div>
 </header>
-
-<section class="one" aria-labelledby="one-h">
-  <picture><source media="(max-aspect-ratio: 3/4)" srcset="img/single-m.webp" width="1000" height="1780"><img src="img/single.webp" width="2200" height="1284" alt="牛皮紙箱近拍，標籤寫著六角螺栓 M8 × 30，儲位 A-03" loading="lazy"></picture>
-  <div class="one-text">
-    <h2 id="one-h"><span>每一箱，</span><span>帳上都找得到。</span></h2>
-    <a class="link" href="#items/HB-0830">看這一箱的進出</a>
-  </div>
-</section>
 
 <main class="app" id="app">
   <aside class="side">
@@ -48,10 +50,6 @@
       <a href="#count" data-nav="count">盤點</a>
       <a href="#log" data-nav="log">紀錄</a>
     </nav>
-    <div class="side-foot">
-      <button type="button" class="text" data-act="reset">還原成原本的資料</button>
-      <p><span>資料只存在</span><span>這台裝置。</span></p>
-    </div>
   </aside>
   <div class="work">
     <div class="bar">
@@ -64,7 +62,77 @@
     </div>
     <div id="view"></div>
   </div>
+  <div class="status">
+    <p>資料只存在這台裝置。</p>
+    <button type="button" class="text" data-act="reset">還原成原本的資料</button>
+  </div>
 </main>
+
+<section class="sec where" id="where" aria-labelledby="where-h" tabindex="-1">
+  <div class="sec-in">
+    <div class="where-l">
+      <h2 id="where-h"><span class="cn">哪一箱在哪一格，</span><span class="cn">不用問人。</span></h2>
+      <p class="lead"><span>五個區、四十個儲位。</span><span>每一格放什麼、剩多少，</span><span>和帳上是同一個數字。</span></p>
+      <div class="rack" id="rack" role="group" aria-label="儲位圖"></div>
+      <p class="legend"><i></i>低於安全量</p>
+    </div>
+    <div class="where-r">
+      <picture><source media="(max-width: 759px)" srcset="img/label-m.webp" width="1000" height="1780"><img src="img/label.webp" width="2200" height="1284" alt="牛皮紙箱近拍，箱上的標籤寫著六角螺栓 M8 × 30，儲位 A-03" loading="lazy"></picture>
+      <div class="lbl-w">
+        <div class="lbl" id="lbl" aria-live="polite"></div>
+        <div class="two" id="lbl-act"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec trail" id="trail" aria-labelledby="trail-h" tabindex="-1">
+  <div class="sec-in">
+    <div class="trail-l">
+      <h2 id="trail-h"><span class="cn">誰在什麼時候動過，</span><span class="cn">一筆一筆都在。</span></h2>
+      <dl class="facts">
+        <div><dt>時間</dt><dd>記到分鐘，照日期排好。</dd></div>
+        <div><dt>去處</dt><dd>門市、工務組、維修組還是網路訂單，領走的是誰一起記。</dd></div>
+        <div><dt>結餘</dt><dd>每一筆後面都有動完剩多少，對帳不用自己加減。</dd></div>
+        <div><dt>復原</dt><dd>登記錯了可以復原，復原錯了也改得回來。</dd></div>
+      </dl>
+    </div>
+    <div class="sheet">
+      <div class="sheet-h"><h3>進出紀錄</h3><p>最近八筆</p></div>
+      <table class="t log" aria-label="最近八筆進出"><thead><tr><th>時間</th><th>類型</th><th>品名</th><th class="who">來源去處</th><th class="num">數量</th><th class="num after">結餘</th></tr></thead><tbody id="trail-rows"></tbody></table>
+      <a class="link" href="#log">全部紀錄</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec floor" id="floor" aria-labelledby="floor-h" tabindex="-1">
+  <div class="sec-in">
+    <div class="floor-l">
+      <h2 id="floor-h"><span class="cn">站在貨架前用手機，</span><span class="cn">坐在桌前用鍵盤。</span></h2>
+      <a class="btn" href="#overview">回到系統</a>
+      <div class="marks" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M14 40V12M6 20l8-9 8 9M34 40V12M26 20l8-9 8 9M4 45h40"/></svg>
+        <svg viewBox="0 0 48 48"><path d="M13 5h22c0 14-3 21-11 21S13 19 13 5zM24 26v15M15 44h18M25 9l-4 5 5 3-2 5"/></svg>
+        <svg viewBox="0 0 48 48"><path d="M5 28a19 19 0 0 1 38 0zM24 28v12a4.5 4.5 0 0 1-9 0M12 3v5M24 1v5M36 3v5"/></svg>
+      </div>
+    </div>
+    <table class="spec-t">
+      <tbody>
+        <tr><th scope="row">手機</th><td>數量用畫面上的大數字鍵登記。整箱進出，按一下就加一箱的量。</td></tr>
+        <tr><th scope="row">鍵盤</th><td><kbd>/</kbd> 找商品，<kbd>↑</kbd><kbd>↓</kbd> 換列，<kbd>Enter</kbd> 選定，<kbd>Ctrl</kbd><kbd>Z</kbd> 復原上一步。</td></tr>
+        <tr><th scope="row">盤點</th><td>一區一區點，只填跟帳上不一樣的，其餘一次帶過。差異算好，記進紀錄。</td></tr>
+        <tr><th scope="row">出貨</th><td>數量超過庫存會擋下來，並告訴你這一格最多能出多少。</td></tr>
+        <tr><th scope="row">匯出</th><td>補貨清單、庫存、進出紀錄，匯出後用 Excel 直接開。</td></tr>
+        <tr><th scope="row">資料</th><td>存在這台裝置的瀏覽器裡，不會傳到別的地方。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <a class="sign" href="#top" data-top><b>進出</b><span>倉庫管理系統</span></a>
+  <p>進貨、出貨、盤點，記在同一本帳。</p>
+</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -33,11 +33,13 @@ const muls = { '2w': [-10.1, -8.25, -3.96], '2e': [.57, 2.61, 4.66, 6.7], '1w': 
 const Y = v => +(7 - v).toFixed(3), R = (x, b, w, h, c) => `<rect class="${c}" x="${x}" y="${Y(b + h)}" width="${w}" height="${h}"/>`, V = (x, a, b, c) => `<path class="${c}" d="M${x} ${Y(a)}V${Y(b)}"/>`
 $('#elev').innerHTML = `<svg viewBox="-15 0 32.8 7.1" role="radiogroup" aria-label="選擇戶別">${ids.map(id => { const [a, b, w, h] = BOX[id]; return `<g class="u" role="radio" tabindex="-1" data-id="${id}" aria-checked="false" aria-label="${UNITS[id].name}，${fmt(facts(id).inside)} 坪">${R(a, b, w, h, 'hit')}${muls[id].map(x => V(x, b, b + h, 'hl')).join('')}${R(a + .2, b + .2, w - .4, h - .4, 'ring')}</g>` }).join('')}
 ${R(-14.9, 6.55, 26.5, .31, 'slab')}<path class="ln" d="M-12.2 ${Y(4.25)}H9V${Y(3.3)}H-12.2Z"/><path class="hl" d="M-12.2 ${Y(4.58)}H9"/>${V(-12.2, 4.25, 6.55, 'ln')}${V(9, 4.25, 6.55, 'ln')}${V(-1.6, 4.25, 6.55, 'ln')}${V(-6.3, 4.25, 6.55, 'ln')}${V(-10.5, .45, 3.3, 'ln')}${V(10.5, .45, 3.3, 'ln')}${V(-1.2, .45, 3.3, 'ln')}${V(1.9, .45, 3.3, 'ln')}<path class="ln" d="M10.5 ${Y(3.3)}H17.6V${Y(0)}"/>${R(-13.2, .19, 25.6, .26, 'slab')}<path class="ln" d="M-15 ${Y(0)}H17.8"/></svg>`
+$('#tabs').innerHTML = ['1w', '1e', '2w', '2e'].map(id => `<button type="button" data-id="${id}" aria-pressed="false"><span>${UNITS[id].name}</span><b>${fmt(facts(id).inside)}<i>坪</i></b></button>`).join('')
 let cur = null, tw = 0
 function pick(id, focus) {
   if (id === cur) return
   const first = cur === null, d = facts(id); cur = id
   for (const g of $$('.u')) { const on = g.dataset.id === id; g.setAttribute('aria-checked', on); g.setAttribute('tabindex', on ? 0 : -1); if (on && focus) g.focus() }
+  for (const b of $$('#tabs button')) b.setAttribute('aria-pressed', b.dataset.id === id)
   $('#u-name').textContent = d.name; $('#u-say').textContent = d.line; $('#u-lay').innerHTML = `<b>${d.layout[0]}</b> 房 <b>${d.layout[1]}</b> 廳 <b>${d.layout[2]}</b> 衛`
   const el = $('#u-ping'), a = +el.textContent, b = d.inside, t0 = performance.now(); cancelAnimationFrame(tw)
   const roll = t => { const x = Math.min(1, Math.max(0, (t - t0) / 620)), e = 1 - (1 - x) ** 3; el.textContent = fmt(a + (b - a) * e); if (x < 1) tw = requestAnimationFrame(roll) }
@@ -47,6 +49,7 @@ function pick(id, focus) {
   if (first || calm) put(); else { g.classList.add('off'); setTimeout(() => cur === id && put(), 300) }
   $('#unit').value = id; $('#u-go').setAttribute('aria-label', `約看這一戶，${d.name}`)
 }
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.id) })
 for (const g of $$('.u')) {
   g.addEventListener('click', () => pick(g.dataset.id))
   g.addEventListener('keydown', e => { const i = ids.indexOf(g.dataset.id), n = { ArrowRight: i ^ 1, ArrowLeft: i ^ 1, ArrowDown: i ^ 2, ArrowUp: i ^ 2 }[e.key]; if (n !== undefined) { e.preventDefault(); pick(ids[n], true) } })
@@ -107,7 +110,7 @@ function finish(b, focus) {
 }
 $('#form').addEventListener('submit', e => {
   e.preventDefault(); const bads = []; if (!F.date) { $('#e-date').textContent = '請先選一天。'; bads.push($(`#cal [data-d="${roving}"]`)) } if (badWho()) bads.push(who); if (badTel()) bads.push(tel)
-  if (bads.length) { bads[0].focus(); return }
+  if (bads.length) { bads[0].focus(); bads[0].scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); return }
   const b = { date: F.date, slot: F.slot, ppl: F.ppl, unit: $('#unit').value, who: who.value.trim(), tel: digits() }; store.set(BOOK, b); last_ = b; finish(b, true)
 })
 let last_ = null

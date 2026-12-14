@@ -7,16 +7,30 @@ const COLOR = { g: ['石墨', '深淺兩種灰紗混織，日常最耐看。'], 
   const f = () => { const y = scrollY; if (Math.abs(y - y0) > 6) { bar.classList.toggle('up', y > y0 && y > 300); y0 = y } bar.classList.toggle('solid', y > innerHeight - 64) }
   addEventListener('scroll', f, { passive: true }); f() }
 
+/* 刻度：頻率軸、分貝軸、秒數 */
+const FLO = 20, FHI = 20000, fx = f => Math.log(f / FLO) / Math.log(FHI / FLO), hzs = f => f >= 1000 ? f / 1000 + 'k' : '' + f, pc = x => (x * 100).toFixed(2) + '%'
+const DBT = 9, DBB = -27, MLO = -48
+{ const all = [2, 3, 4, 5, 6, 7, 8, 9].flatMap(n => [n * 10, n * 100, n * 1000]).concat(10000, 20000).sort((x, y) => x - y), lab = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]
+  const labs = lab.map(f => `<span style="--x:${pc(fx(f))}">${hzs(f)}</span>`).join('')
+  $('#range').innerHTML = all.map(f => `<i${/^[125]0*$/.test(f) ? ' class="M"' : ''} style="--x:${pc(fx(f))}"></i>`).join('') + labs + `<b style="--a:${pc(fx(42))};--b:${pc(fx(18000))}"></b>`
+  $('#hzax').innerHTML = labs
+  $('#dbax').innerHTML = [6, 0, -6, -12, -18, -24].map(v => `<span style="--y:${pc((DBT - v) / (DBT - DBB))}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}</span>`).join('')
+  $('#lvax').innerHTML = [-48, -36, -24, -12, 0].map(v => `<span style="--p:${(v - MLO) / -MLO}">${v ? '−' + -v : 0}</span>`).join('')
+  $('#secax').innerHTML = [0, 10, 20, 30, 40].map(v => `<span style="--x:${pc(v / Tune.LEN)}">${v}</span>`).join('') }
+
 /* 旋轉 */
-{ const N = 36, st = $('#stage'), cv = $('canvas', st), g = cv.getContext('2d'), dial = $('#dial'), face = $('#face'), btn = $$('[data-face]'), img = []
-  const TEXT = { front: '整圈同一塊布，四面都一樣完整。', strap: '植鞣牛皮提帶，單手就能換房間。', back: '電源、USB-C、3.5 mm 音源輸入、配對鍵。' }, NAME = { front: '正面', strap: '側面提帶', back: '背面接孔' }
+{ const N = 36, st = $('#stage'), cv = $('canvas', st), g = cv.getContext('2d'), dial = $('#dial'), face = $('#face'), deg = $('#deg'), btn = $$('[data-face]'), img = []
+  const TEXT = { front: '整圈同一塊布，四面都一樣完整。', strap: '植鞣牛皮提帶，單手就能換房間。', back: '電源、USB-C、3.5 mm 音源輸入、配對鍵。' }, NAME = { front: '正面', strap: '側面提帶', back: '背面接孔' }, MARK = { 0: '正面', 9: '側面', 18: '接孔', 27: '提帶' }
   let pos = 0, vel = 0, goal = null, raf = 0, shown = -1, drag = null, last = 0, part = ''
-  dial.innerHTML = Array.from({ length: N }, (_, i) => `<i${i % 9 ? '' : ' class="q"'}></i>`).join(''); const tick = [...dial.children]
+  // 刻度帶：三圈刻度，中間的指針不動，帶子跟著角度滑
+  dial.innerHTML = `<div class="tape">${Array.from({ length: N * 3 }, (_, j) => { const k = j % N; return `<i style="--i:${j - N}"${k % 9 ? k % 3 ? '' : ' class="h"' : ' class="q"'}></i>${k % 9 ? '' : `<span style="--i:${j - N}">${k * 10}°<b>${MARK[k]}</b></span>`}` }).join('')}</div>`
+  const tape = dial.firstChild
   const mod = x => ((x % N) + N) % N, near = (from, to) => from + ((to - mod(from) + N * 1.5) % N - N / 2)
   function draw() {
+    tape.style.transform = `translateX(calc(${-mod(pos).toFixed(3)}*var(--step)))`
     const i = mod(Math.round(pos)); if (i === shown) return
     if (img[i]?.ok) { g.clearRect(0, 0, 1200, 900); g.drawImage(img[i], 0, 0); st.classList.add('ready') } else if (img.length) return
-    tick[shown]?.classList.remove('on'); tick[i].classList.add('on'); shown = i
+    shown = i; deg.innerHTML = String(i * 10).padStart(3, '0') + '<i class="pd"></i>'
     const p = i >= 12 && i <= 23 ? 'back' : i >= 24 && i <= 31 ? 'strap' : 'front'
     if (p !== part) { part = p; face.textContent = TEXT[p]; btn.forEach(b => b.setAttribute('aria-pressed', { 0: 'front', 27: 'strap', 18: 'back' }[b.dataset.face] === p)) }
     st.setAttribute('aria-valuenow', i * 10); st.setAttribute('aria-valuetext', `${i > 4 && i < 12 ? '側面' : NAME[p]}，${i * 10} 度`)
@@ -32,10 +46,14 @@ const COLOR = { g: ['石墨', '深淺兩種灰紗混織，日常最耐看。'], 
   }
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step) } }
   const go = to => { load(); vel = 0; if (still.matches) { pos = mod(to); goal = null; draw() } else { goal = to; run() } }
-  st.addEventListener('pointerdown', e => { if (e.button) return; load(); st.setPointerCapture(e.pointerId); drag = { x: e.clientX, p: pos, q: [[e.timeStamp, e.clientX]] }; goal = null; vel = 0; st.classList.add('drag') })
-  st.addEventListener('pointermove', e => { if (!drag) return; drag.q.push([e.timeStamp, e.clientX]); if (drag.q.length > 6) drag.q.shift(); pos = drag.p + (e.clientX - drag.x) / st.clientWidth * N * .9; draw() })
-  const up = e => { if (!drag) return; const a = drag.q[0], b = drag.q.at(-1), dt = (b[0] - a[0]) / 1000; vel = dt > .01 && e.timeStamp - b[0] < 80 ? Math.max(-70, Math.min(70, (b[1] - a[1]) / dt / st.clientWidth * N * .9)) : 0; drag = null; st.classList.remove('drag'); if (still.matches) go(Math.round(pos)); else run() }
-  st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up)
+  // 拖機身：往右拖往右轉。拖刻度帶：帶子跟著手指走
+  const grab = (el, k) => {
+    el.addEventListener('pointerdown', e => { if (e.button) return; load(); el.setPointerCapture(e.pointerId); drag = { el, k, x: e.clientX, p: pos, q: [[e.timeStamp, e.clientX]] }; goal = null; vel = 0; el.classList.add('drag') })
+    el.addEventListener('pointermove', e => { if (drag?.el !== el) return; drag.q.push([e.timeStamp, e.clientX]); if (drag.q.length > 6) drag.q.shift(); pos = drag.p + k(e.clientX - drag.x); draw() })
+    const up = e => { if (drag?.el !== el) return; const a = drag.q[0], b = drag.q.at(-1), dt = (b[0] - a[0]) / 1000; vel = dt > .01 && e.timeStamp - b[0] < 80 ? Math.max(-70, Math.min(70, k(b[1] - a[1]) / dt)) : 0; drag = null; el.classList.remove('drag'); if (still.matches) go(Math.round(pos)); else run() }
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up)
+  }
+  grab(st, dx => dx / st.clientWidth * N * .9); grab(dial, dx => -dx / (parseFloat(getComputedStyle(dial).getPropertyValue('--step')) || 20))
   st.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 9, PageDown: -9 }[e.key]; if (d) { e.preventDefault(); go(Math.round(goal ?? pos) + d) } else if (e.key === 'Home') { e.preventDefault(); go(near(pos, 0)) } })
   btn.forEach(b => b.addEventListener('click', () => go(Math.round(near(pos, +b.dataset.face)))))
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { load(); o.disconnect() } }, { rootMargin: '120% 0px' }).observe(st); draw() }
@@ -65,7 +83,7 @@ function paint(v, focus) {
      <div class="foot"><p class="sum tot"><span>合計</span><span>${money(total())}</span></p><button class="btn wide">送出訂單</button></div></form>`
   } else {
     title.textContent = '訂單完成'; const d = S.done, c = Object.keys(d.bag)[0]
-    body.innerHTML = `<div class="done"><img src="img/c-${c}.webp" width="1800" height="1125" alt="${COLOR[c][0]}色低迴喇叭"><h3>${esc(d.name)}，收到了。</h3><p>預計 ${d.when}送到。</p><dl><div><dt>訂單編號</dt><dd>${d.no}</dd></div><div><dt>內容</dt><dd>${Object.entries(d.bag).map(([k, q]) => `${COLOR[k][0]} ${q} 件`).join('、')}</dd></div><div><dt>合計</dt><dd>${money(d.sum)}</dd></div><div><dt>付款</dt><dd>${d.pay}</dd></div><div><dt>送到</dt><dd>${esc(d.addr)}</dd></div></dl></div><div class="foot"><button class="btn wide" type="button" data-close>完成</button></div>`
+    body.innerHTML = `<div class="done"><img src="img/d-${c}.webp" width="840" height="672" alt="${COLOR[c][0]}色低迴喇叭"><h3>${esc(d.name)}，收到了。</h3><p>預計 ${d.when}送到。</p><dl><div><dt>訂單編號</dt><dd>${d.no}</dd></div><div><dt>內容</dt><dd>${Object.entries(d.bag).map(([k, q]) => `${COLOR[k][0]} ${q} 件`).join('、')}</dd></div><div><dt>合計</dt><dd>${money(d.sum)}</dd></div><div><dt>付款</dt><dd>${d.pay}</dd></div><div><dt>送到</dt><dd>${esc(d.addr)}</dd></div></dl></div><div class="foot"><button class="btn wide" type="button" data-close>完成</button></div>`
   }
   body.scrollTop = 0; if (focus) title.focus()
 }
@@ -95,32 +113,55 @@ bag.addEventListener('click', e => { if (e.target.closest('[data-pick]')) from =
 bag.addEventListener('close', () => { document.documentElement.style.overflow = ''; from?.focus({ preventScroll: true }) })
 
 /* 試聽 */
-{ const pp = $('#pp'), seek = $('#seek'), clock = $('#clock'), cv = $('#plot'), g = cv.getContext('2d'), hint = $('#hint')
-  let ac, rig, bus, on = false, at = 0, t0 = 0, idx = 0, timer = 0, raf = 0, level = 'mid', spec, amp = 0, curve, bars = []
-  const LEN = Tune.LEN, LO = 30, HI = 20000, K = Math.log(HI / LO), fmt = t => `0:${String(Math.floor(t)).padStart(2, '0')}`
-  const CUT = { light: [-8, .68], mid: [0, 1], deep: [5, 1.15] }
+{ const pp = $('#pp'), seek = $('#seek'), clock = $('#clock'), cv = $('#plot'), g = cv.getContext('2d'), vu = $('#vu'), gv = vu.getContext('2d'), pk = $('#pk'), hint = $('#hint'), sw = $('#sw3'), kn = $('#vol')
+  const INK = '#161718', SIG = '#ff4f00', GRID = [2, 3, 4, 5, 6, 7, 8, 9].flatMap(n => [n * 10, n * 100, n * 1000]).concat(100, 1000, 10000)
+  let ac, rig, bus, on = false, at = 0, t0 = 0, idx = 0, timer = 0, raf = 0, level = 'mid', spec, curve, bars = [], caps = [], vol = 8
+  let tap, wave, lv = [-90, -90], hold = [-90, -90], held = [0, 0], prev = 0, said = 0
+  const LEN = Tune.LEN, LO = FLO, HI = FHI, K = Math.log(HI / LO), NB = 96, fmt = t => `0<i class="pc"></i>${String(Math.floor(t)).padStart(2, '0')}`
+  const CUT = { light: [-8, .68], mid: [0, 1], deep: [5, 1.15] }, gain = v => (v / 10) ** 1.5
   // 喇叭本身的頻率響應加上低音設定，播放前也畫得出來
-  const target = k => Array.from({ length: 121 }, (_, i) => { const f = LO * Math.exp(K * i / 120), [s, a] = CUT[k], w = 1 / (1 + (f / 135) ** 2.4); return (s + 20 * Math.log10(a)) * w - 10 * Math.log10(1 + (46 / f) ** 4) - 10 * Math.log10(1 + (f / 17500) ** 6) })
+  const target = k => Array.from({ length: 121 }, (_, i) => { const f = LO * Math.exp(K * i / 120), [s, a] = CUT[k], w = 1 / (1 + (f / 135) ** 2.4); return (s + 20 * Math.log10(a)) * w - 10 * Math.log10(1 + (42 / f) ** 4) - 10 * Math.log10(1 + (f / 18000) ** 6) })
   const REST = Object.fromEntries(Object.keys(CUT).map(k => [k, target(k)])); curve = target(level)
+  const fit = (c, x) => { const d = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight; if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d) } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); return [W, H] }
   function paintPlot() {
-    const d = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W) return
-    if (cv.width !== Math.round(W * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d) }
-    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H)
-    g.fillStyle = '#d6d7d8'; g.fillRect(0, H - 1, W, 1)
-    const n = 96; if (bars.length) { g.beginPath(); g.moveTo(0, H - 1); for (let i = 0; i < n; i++) { const x = (i + .5) / n * W, y = H - 1 - bars[i] * H * .9; if (i) { const px = (i - .5) / n * W, py = H - 1 - bars[i - 1] * H * .9; g.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2) } else g.lineTo(0, y) } g.lineTo(W, H - 1); g.closePath(); g.fillStyle = '#e2e3e4'; g.fill() }
-    const Y = v => Math.min(H - 2, H * .34 - v / 12 * H * .33), trace = c => { g.beginPath(); c.forEach((v, i) => { const x = i / 120 * W; i ? g.lineTo(x, Y(v)) : g.moveTo(x, Y(v)) }) }
-    g.lineJoin = 'round'; g.lineWidth = 1; g.strokeStyle = '#b4b6b9'; for (const k in CUT) if (k !== level) { trace(REST[k]); g.stroke() }
-    trace(curve); g.strokeStyle = '#1c1d1f'; g.lineWidth = 2; g.stroke()
+    const [W, H] = fit(cv, g); if (!W) return
+    const Y = v => (DBT - v) / (DBT - DBB) * H, X = f => fx(f) * W, line = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke() }
+    // 格線：每 3 dB 一條，對數頻率
+    g.lineWidth = 1; g.strokeStyle = INK
+    for (const f of GRID) { g.globalAlpha = /^10*$/.test(f) ? .34 : .1; const x = Math.round(X(f)) + .5; line(x, 0, x, H) }
+    for (let v = DBT - 3; v > DBB; v -= 3) { g.globalAlpha = v ? v % 6 ? .07 : .14 : .5; const y = Math.round(Y(v)) + .5; line(0, y, W, y) }
+    g.globalAlpha = 1
+    // 正在放的聲音
+    if (bars.length) { const w = W / NB, bw = Math.max(1.5, w - 2); for (let i = 0; i < NB; i++) { const x = i * w + (w - bw) / 2, h = bars[i] * H * .94, c = caps[i] * H * .94; if (h > .6) { g.fillStyle = 'rgba(22,23,24,.78)'; g.fillRect(x, H - h, bw, h) } if (c > 2) { g.fillStyle = SIG; g.fillRect(x, H - c - 3, bw, 3) } } }
+    const trace = c => { g.beginPath(); c.forEach((v, i) => { const x = i / 120 * W, y = Math.min(H + 4, Y(v)); i ? g.lineTo(x, y) : g.moveTo(x, y) }) }
+    g.lineJoin = 'round'; g.lineWidth = 1; g.strokeStyle = INK; g.globalAlpha = .5; g.setLineDash([5, 4]); for (const k in CUT) if (k !== level) { trace(REST[k]); g.stroke() }
+    g.setLineDash([]); g.globalAlpha = 1; trace(curve); g.lineWidth = 6; g.strokeStyle = '#f3f3f3'; g.stroke(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke()
+    // 標準檔的 −3 dB 點
+    const mx = X(42), my = Y(-3); g.lineWidth = 1; g.setLineDash([2, 3]); line(Math.round(mx) + .5, my, Math.round(mx) + .5, H); g.setLineDash([]); g.fillStyle = '#f3f3f3'; g.beginPath(); g.arc(mx, my, 4.5, 0, 7); g.fill(); g.lineWidth = 2; g.strokeStyle = SIG; g.stroke()
+    g.fillStyle = INK; g.font = `500 11px "Martian Mono",monospace`; g.textBaseline = 'middle'; g.fillText('42 Hz', mx + 10, my + 15)
+  }
+  // 左右聲道電平：每格 2 dB，−6 dB 以上亮橘色，最高那格停一秒
+  function paintVU() {
+    const [W, H] = fit(vu, gv); if (!W) return
+    const flat = W > H, n = -MLO / 2, len = flat ? W : H, th = flat ? H : W, cell = len / n, bar = (th - 5) / 2
+    for (let c = 0; c < 2; c++) for (let i = 0; i < n; i++) {
+      const db = MLO + i * 2, lit = lv[c] > db, top = hold[c] > db && hold[c] <= db + 2 && hold[c] > MLO
+      gv.fillStyle = top || lit && db >= -6 ? SIG : lit ? INK : 'rgba(22,23,24,.13)'
+      const a = i * cell + 1, b = c * (bar + 5); flat ? gv.fillRect(a, b, cell - 2, bar) : gv.fillRect(b, H - a - (cell - 2), bar, cell - 2)
+    }
   }
   const now = () => on ? Math.max(0, ac.currentTime - t0) : at
-  function show(t) { seek.value = t; seek.style.setProperty('--p', t / LEN * 100 + '%'); seek.setAttribute('aria-valuetext', `${Math.floor(t)} 秒`); clock.textContent = fmt(t) }
-  function frame() {
-    raf = 0; let busy = on; const to = target(level)
-    curve = curve.map((v, i) => { const d = to[i] - v; if (Math.abs(d) < .02 || still.matches) return to[i]; busy = true; return v + d * .14 })
+  function show(t) { seek.value = t; seek.style.setProperty('--p', t / LEN * 100 + '%'); seek.setAttribute('aria-valuetext', `${Math.floor(t)} 秒`); if (clock.sec !== Math.floor(t)) { clock.sec = Math.floor(t); clock.innerHTML = fmt(t) } }
+  function frame(t) {
+    raf = 0; let busy = on; const to = REST[level], dt = Math.min(.05, (t - prev) / 1000 || .016); prev = t
+    curve = curve.map((v, i) => { const d = to[i] - v; if (Math.abs(d) < .02 || still.matches) return to[i]; busy = true; return v + d * .2 })
     if (rig) { spec ||= new Float32Array(rig.end.frequencyBinCount); rig.end.getFloatFrequencyData(spec); const hz = ac.sampleRate / rig.end.fftSize
-      for (let i = 0; i < 96; i++) { const a = LO * Math.exp(K * i / 96) / hz, b = LO * Math.exp(K * (i + 1) / 96) / hz; let m = -140; if (b - a < 1.5) { const c = (a + b) / 2, j = Math.floor(c); m = spec[j] + (spec[j + 1] - spec[j]) * (c - j) } else for (let j = Math.floor(a); j < b; j++) m = Math.max(m, spec[j]); const v = on && isFinite(m) ? Math.max(0, Math.min(1, (m + 88 + i * .14) / 66)) : 0, o = bars[i] || 0; bars[i] = o + (v - o) * (v > o ? .3 : .09); if (bars[i] > .004) busy = true } }
-    if (on) { const t = now(); if (t >= LEN) { stop(0); } else if (document.activeElement !== seek || !seek.dragging) show(t) }
-    paintPlot(); if (busy) raf = requestAnimationFrame(frame)
+      for (let i = 0; i < NB; i++) { const a = LO * Math.exp(K * i / NB) / hz, b = LO * Math.exp(K * (i + 1) / NB) / hz; let m = -140; if (b - a < 1.5) { const c = (a + b) / 2, j = Math.floor(c); m = spec[j] + (spec[j + 1] - spec[j]) * (c - j) } else for (let j = Math.floor(a); j < b; j++) m = Math.max(m, spec[j]); const v = on && isFinite(m) ? Math.max(0, Math.min(1, (m + 90 + i * .15) / 68)) : 0, o = bars[i] || 0; bars[i] = o + (v - o) * (v > o ? .32 : .1); caps[i] = Math.max(bars[i], (caps[i] || 0) - .22 * dt); if (caps[i] > .004) busy = true }
+      tap.forEach((a, c) => { a.getFloatTimeDomainData(wave); let p = 0; for (let j = 0; j < wave.length; j++) { const v = Math.abs(wave[j]); if (v > p) p = v } const db = p > 4e-5 ? 20 * Math.log10(p) : -90
+        lv[c] = Math.max(db, lv[c] - 38 * dt); if (lv[c] >= hold[c]) { hold[c] = lv[c]; held[c] = t } else if (t - held[c] > 1000) hold[c] = Math.max(lv[c], hold[c] - 40 * dt); if (hold[c] > MLO) busy = true })
+      if (t - said > 140 || !busy) { said = t; const m = Math.max(hold[0], hold[1]); pk.textContent = m > MLO ? (m < -.5 ? '-' : '') + Math.round(Math.abs(m)) : '--' } }
+    if (on) { const s = now(); if (s >= LEN) { stop(0); } else if (document.activeElement !== seek || !seek.dragging) show(s) }
+    paintPlot(); paintVU(); if (busy) raf = requestAnimationFrame(frame)
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame) }
   // 只提早排 0.3 秒內的音
@@ -128,13 +169,32 @@ bag.addEventListener('close', () => { document.documentElement.style.overflow = 
   const mute = () => { if (!bus) return; const old = bus; bus = null; for (const x of old.gate) x.gain.setTargetAtTime(0, ac.currentTime, .03); setTimeout(() => old.gate.forEach(x => x.disconnect()), 400) }
   function begin() { mute(); bus = rig.take(); t0 = ac.currentTime + .06 - at; idx = Tune.score.findIndex(n => n.t >= at - .02); if (idx < 0) idx = Tune.score.length; feed(); clearInterval(timer); timer = setInterval(feed, 90) }
   async function start() {
-    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) { hint.textContent = '這個瀏覽器沒辦法播放，換一個再試。'; return } try { ac = new C({ sampleRate: 44100 }) } catch { ac = new C } rig = Tune.rig(ac); rig.set(level, true) }
-    await ac.resume(); if (at >= LEN - .3) at = 0; on = true; begin(); pp.classList.add('on'); pp.setAttribute('aria-label', '暫停'); wake()
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) { hint.textContent = '這個瀏覽器沒辦法播放，換一個再試。'; return } try { ac = new C({ sampleRate: 44100 }) } catch { ac = new C } rig = Tune.rig(ac); rig.set(level, true); rig.out.gain.value = gain(vol)
+      // 左右聲道各接一支表
+      const sp = ac.createChannelSplitter(2); rig.out.connect(sp); tap = [0, 1].map(c => { const a = ac.createAnalyser(); a.fftSize = 1024; sp.connect(a, c); return a }); wave = new Float32Array(1024) }
+    await ac.resume(); if (at >= LEN - .3) at = 0; on = true; begin(); pp.classList.add('on'); pp.setAttribute('aria-label', '暫停'); document.body.classList.add('live'); wake()
   }
-  function stop(t) { at = t ?? now(); on = false; clearInterval(timer); mute(); pp.classList.remove('on'); pp.setAttribute('aria-label', '播放'); show(at); wake() }
+  function stop(t) { at = t ?? now(); on = false; clearInterval(timer); mute(); pp.classList.remove('on'); pp.setAttribute('aria-label', '播放'); document.body.classList.remove('live'); show(at); wake() }
   pp.addEventListener('click', () => on ? stop() : start())
   seek.max = LEN.toFixed(1); seek.addEventListener('pointerdown', () => seek.dragging = true); addEventListener('pointerup', () => seek.dragging = false)
   seek.addEventListener('input', () => { at = +seek.value; show(at); if (on) begin() })
-  $$('[name=b]').forEach(i => i.addEventListener('change', () => { level = i.value; rig?.set(level); wake() }))
+  // 低音開關：點哪一檔就到哪一檔，也可以按著滑過去
+  const ORDER = ['light', 'mid', 'deep'], radio = $$('[name=b]')
+  function bass(k) { if (k === level) return; level = k; sw.dataset.v = k; radio.forEach(i => i.checked = i.value === k); rig?.set(k); navigator.vibrate?.(8); wake() }
+  radio.forEach(i => i.addEventListener('change', () => bass(i.value)))
+  const slide = e => { const r = sw.getBoundingClientRect(); bass(ORDER[Math.max(0, Math.min(2, Math.floor((e.clientX - r.left) / r.width * 3)))]) }
+  sw.addEventListener('pointerdown', e => { if (!e.button) { sw.down = true; slide(e) } }); sw.addEventListener('pointermove', e => { if (sw.down && (e.buttons || e.pointerType !== 'mouse')) slide(e) })
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => sw.down = false)
+  // 音量旋鈕：抓著轉，或用方向鍵
+  kn.insertAdjacentHTML('beforeend', Array.from({ length: 11 }, (_, i) => `<b${i % 5 ? '' : ' class="e"'} style="--a:${i * 27 - 135}deg"></b>`).join(''))
+  function turn(v) { vol = Math.max(0, Math.min(10, v)); kn.style.setProperty('--r', vol * 27 - 135 + 'deg'); kn.setAttribute('aria-valuenow', Math.round(vol * 10) / 10); kn.setAttribute('aria-valuetext', `${Math.round(vol)}，最大 10`); if (rig) rig.out.gain.setTargetAtTime(gain(vol), ac.currentTime, .03) }
+  const ang = e => { const r = kn.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI }
+  kn.addEventListener('pointerdown', e => { if (e.button) return; kn.setPointerCapture(e.pointerId); kn.a = ang(e); kn.focus({ preventScroll: true }) })
+  kn.addEventListener('pointermove', e => { if (kn.a == null) return; const a = ang(e); let d = a - kn.a; if (d > 180) d -= 360; if (d < -180) d += 360; kn.a = a; turn(vol + d / 27) })
+  for (const n of ['pointerup', 'pointercancel']) kn.addEventListener(n, () => kn.a = null)
+  kn.addEventListener('keydown', e => { const d = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5, PageUp: 2, PageDown: -2, Home: -10, End: 10 }[e.key]; if (d) { e.preventDefault(); turn(Math.round((vol + d) * 2) / 2) } })
+  turn(vol)
   document.addEventListener('visibilitychange', () => { if (document.hidden && on) stop() })
-  new ResizeObserver(paintPlot).observe(cv); show(0); $('[name=b][value=mid]').checked = true; window.__tune = () => ({ on, at: now(), level, state: ac?.state, peak: bars.length && Math.max(...bars), low: bars.slice(0, 20).reduce((a, b) => a + b, 0) }) }
+  const redraw = () => { paintPlot(); paintVU() }; new ResizeObserver(redraw).observe(cv); new ResizeObserver(redraw).observe(vu); document.fonts?.ready.then(redraw)
+  show(0); $('[name=b][value=mid]').checked = true
+  window.__tune = () => ({ on, at: now(), level, vol, state: ac?.state, lv: lv.map(v => +v.toFixed(1)), hold: hold.map(v => +v.toFixed(1)), peak: bars.length && Math.max(...bars), low: bars.slice(0, 20).reduce((a, b) => a + b, 0) }) }

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>伏光檯燈</title>
+<meta name="description" content="伏光工作室的檯燈。手工旋壓的金屬燈罩、洞石底座，一批十二盞，九個工作天做完。">
+<meta name="theme-color" content="#363b42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f1e4cb'/%3E%3Cpath d='M5 15q9-7 18 0z' fill='%23302418'/%3E%3Cpath d='M20 8v17' stroke='%23302418' stroke-width='1.6'/%3E%3Crect x='12' y='23' width='11' height='4' rx='.6' fill='%23302418'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Source+Serif+4:opsz,wght@8..60,300&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/h-off.webp" media="(min-aspect-ratio: 1001/1000)">
+<link rel="preload" as="image" href="img/m-off.webp" media="(max-aspect-ratio: 1/1)">
+</head>
+<body data-view="home">
+<a class="skip" href="#main">跳到內容</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="伏光，回到最上面">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 12.6C8 6.4 18 6.4 24 12.6z"/><path d="M20.2 4v19M11.5 23h11.4v4.2H11.5z"/></svg>伏光</a>
+  <nav aria-label="主選單">
+    <a class="only-wide" href="#make">做法</a>
+    <a class="only-wide" href="#parts">零件</a>
+    <a class="only-wide" href="#spec">規格</a>
+    <a href="#buy">選購</a>
+    <button type="button" id="bagBtn">購物袋<span class="n" id="bagN"></span></button>
+  </nav>
+</header>
+
+<button type="button" class="lampb" id="railT" aria-expanded="false" aria-controls="rail" aria-label="調整燈光"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="s" d="M3 13.6C8.6 7.6 18 7.6 23.6 13.6z"/><path d="M20 5v18.5M12.5 24h11"/></svg></button>
+<div class="rail" id="rail" role="group" aria-label="燈光">
+  <button type="button" class="sw" id="sw" aria-pressed="true" aria-label="檯燈開關"><i aria-hidden="true"></i><span id="swT" aria-hidden="true">開</span></button>
+  <div class="dial">
+    <label for="dim">亮度</label>
+    <input type="range" id="dim" min="0" max="100" step="1" value="0">
+    <output id="dimO" for="dim"></output>
+  </div>
+  <div class="dial temp">
+    <label for="temp">色溫</label>
+    <input type="range" id="temp" min="2700" max="5000" step="50" value="2700">
+    <output id="tempO" for="temp"></output>
+  </div>
+  <button type="button" class="fold" id="railX" aria-label="收起燈光控制"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+
+<main id="main">
+<div class="view" data-v="home">
+
+  <section class="hero" id="top">
+    <div class="hero-t">
+      <h1>伏光檯燈</h1>
+      <p class="lead"><span class="w">光落在桌上，</span><span class="w">不落在眼裡。</span></p>
+      <p class="hand"><span class="w">第七批，十二盞。</span><br><span class="w">旋壓的燈罩、</span><span class="w">洞石的底座，</span><br><span class="w">每一盞做九個工作天。</span></p>
+      <p class="go"><a class="btn" href="#buy">選一盞</a><span>NT$ 8,800 起</span></p>
+    </div>
+    <figure class="hero-p">
+      <div class="plate">
+        <div class="frame fh">
+          <div class="off"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/m-off.webp"><img src="img/h-off.webp" alt="石灰色的牆邊，試燈桌上一盞伏光檯燈與一本書" width="2000" height="1250" fetchpriority="high"></picture></div>
+          <div class="lit">
+            <div class="w"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/m-warm.webp"><img src="img/h-warm.webp" alt="" width="2000" height="1250"></picture></div>
+            <div class="c"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/m-neu.webp"><img src="img/h-neu.webp" alt="" width="2000" height="1250"></picture></div>
+          </div>
+          <button type="button" class="touch" id="touch" aria-pressed="true" aria-label="檯燈開關"></button>
+        </div>
+      </div>
+      <figcaption class="hand">工作室靠牆的試燈桌。<span class="w">每一盞都在這裡點過。</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec open">
+    <p class="big"><span class="w">工作室三個人。</span><span class="w">一個旋壓，</span><span class="w">一個磨石頭，</span><span class="w">一個配線、</span><span class="w">點燈、</span><span class="w">裝箱。</span><span class="w">一批只做十二盞，</span><span class="w">從一張圓片、</span><span class="w">一塊石板開始，</span><span class="w">九個工作天做完。</span></p>
+  </section>
+
+  <section class="make" id="make">
+    <h2 class="pad"><span class="w">一張圓片，</span><span class="w">壓成一只罩</span></h2>
+    <figure class="band">
+      <div class="plate">
+        <div class="frame">
+          <div class="off"><img src="img/e-off.webp" alt="燈罩邊緣近拍，薄金屬片收成一道細邊，罩面有一圈一圈的細紋" width="2000" height="1250" loading="lazy"></div>
+          <div class="lit">
+            <div class="w"><img src="img/e-warm.webp" alt="" width="2000" height="1250" loading="lazy"></div>
+            <div class="c"><img src="img/e-neu.webp" alt="" width="2000" height="1250" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="hand pad">罩面的細紋是車床轉出來的，<span class="w">順著摸得到。</span></figcaption>
+    </figure>
+    <div class="cols pad">
+      <div class="prose">
+        <p>燈罩從一張 1.5 公釐厚、直徑 36 公分的圓片開始。圓片夾上車床，貼著一只木模旋轉；師傅把長長的壓桿夾在腋下，從中心往外，一道一道把金屬推向木模。</p>
+        <p>黃銅越壓越硬。壓到一半得卸下來，用火燒軟了再上車，來回三次，圓片才會服貼成一只淺淺的罩。整只沒有接縫，也沒有焊點。</p>
+        <p>最後修邊。邊緣收成一道細線，光源整個藏在罩裡。坐下來的時候，只看得到被照亮的桌面。</p>
+      </div>
+      <dl class="facts">
+        <div><dt>板厚</dt><dd>1.5 公釐</dd></div>
+        <div><dt>圓片</dt><dd>直徑 36 公分</dd></div>
+        <div><dt>成品</dt><dd>直徑 31 公分</dd></div>
+        <div><dt>退火</dt><dd><span class="w">黃銅三次，</span><span class="w">鋁不必</span></dd></div>
+        <div><dt>木模</dt><dd><span class="w">櫸木，</span><span class="w">自己車的</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec stone" id="stone">
+    <figure class="print">
+      <div class="plate">
+        <div class="frame">
+          <div class="off"><img src="img/s-off.webp" alt="洞石底座近拍，看得見天然的孔洞與紋理" width="2000" height="1250" loading="lazy"></div>
+          <div class="lit">
+            <div class="w"><img src="img/s-warm.webp" alt="" width="2000" height="1250" loading="lazy"></div>
+            <div class="c"><img src="img/s-neu.webp" alt="" width="2000" height="1250" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="hand">洞是石頭自己的，不補。</figcaption>
+    </figure>
+    <div class="stone-t">
+      <h2><span class="w">石頭是</span><span class="w">切剩的</span></h2>
+      <div class="prose">
+        <p>底座用洞石，石灰岩的一種。泉水裡的礦物一層一層沉積下來，氣泡和水草在裡面留下孔洞，所以沒有兩塊長得一樣。</p>
+        <p>我們不買整張大板。石材行替人裁完檯面，剩下的邊料厚度剛好 6 公分，從裡面鑽取直徑 17 公分的圓柱。一座 3.4 公斤，壓得住偏在一側的燈桿。</p>
+        <p>孔洞不填，表面不拋亮，只用水磨到不刮手。底下貼一圈羊毛氈，不傷桌面。</p>
+      </div>
+      <dl class="facts">
+        <div><dt>石材</dt><dd><span class="w">洞石</span><span class="w">（石灰岩）</span></dd></div>
+        <div><dt>來源</dt><dd>建築石材的邊料</dd></div>
+        <div><dt>尺寸</dt><dd><span class="w">直徑 17 公分，</span><span class="w">高 6 公分</span></dd></div>
+        <div><dt>表面</dt><dd><span class="w">水磨，</span><span class="w">不填洞</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec days" id="days">
+    <h2><span class="w">一盞燈，</span><span class="w">九個工作天</span></h2>
+    <ol class="ledger">
+      <li><span class="d">第一天</span><b>下料</b><span class="s">圓片、燈桿裁好，石板畫線。</span></li>
+      <li><span class="d">第二天</span><b>旋壓</b><span class="s">上車床，壓出燈罩的弧。</span></li>
+      <li><span class="d">第三天</span><b>退火再壓</b><span class="s">黃銅燒軟三次；鋁一次到位。</span></li>
+      <li><span class="d">第四天</span><b>修邊拉絲</b><span class="s">邊緣收細，罩面順著同一個方向拉出細紋。</span></li>
+      <li><span class="d">第五天</span><b>鑽石</b><span class="s">水冷鑽頭取出圓柱，一座要鑽二十分鐘。</span></li>
+      <li><span class="d">第六天</span><b>水磨</b><span class="s">換三道砂號，磨到不刮手。</span></li>
+      <li><span class="d">第七天</span><b>表面</b><span class="s">黃銅上蠟、不上漆；黑色與鋁送陽極處理。</span></li>
+      <li><span class="d">第八天</span><b>組裝配線</b><span class="s">燈桿鎖進石座，穿布面電線，裝上光源。</span></li>
+      <li><span class="d">第九天</span><b>點燈</b><span class="s">連續點亮八小時，量過亮度與色溫才裝箱。</span></li>
+    </ol>
+  </section>
+
+  <section class="sec buy" id="buy">
+    <div class="buy-t">
+      <h2>三種金屬</h2>
+      <p><span class="w">同一只木模、</span><span class="w">同一套工序。</span><span class="w">換了金屬，</span><span class="w">光的脾氣就不一樣。</span></p>
+    </div>
+    <form class="pick" id="pick">
+      <fieldset class="metals">
+        <legend class="vh">金屬色</legend>
+        <label class="metal">
+          <input type="radio" name="metal" value="brs" checked>
+          <span class="plate"><span class="frame fb">
+            <span class="off"><img src="img/b-off.webp" alt="黃銅燈罩與燈桿的伏光檯燈" width="2000" height="1250" loading="lazy"></span>
+            <span class="lit"><span class="w"><img src="img/b-warm.webp" alt="" width="2000" height="1250" loading="lazy"></span><span class="c"><img src="img/b-neu.webp" alt="" width="2000" height="1250" loading="lazy"></span></span>
+          </span></span>
+          <span class="mn"><b>黃銅</b><span class="pr">NT$ 9,600</span></span>
+          <span class="md">不上漆，只上蠟。手常摸的地方會慢慢變深，那是它自己養出來的顏色。</span>
+        </label>
+        <label class="metal">
+          <input type="radio" name="metal" value="blk">
+          <span class="plate"><span class="frame">
+            <span class="off"><img src="img/b-blk-off.webp" alt="黑色燈罩與燈桿的伏光檯燈" width="660" height="910" loading="lazy"></span>
+            <span class="lit"><span class="w"><img src="img/b-blk-warm.webp" alt="" width="660" height="910" loading="lazy"></span><span class="c"><img src="img/b-blk-neu.webp" alt="" width="660" height="910" loading="lazy"></span></span>
+          </span></span>
+          <span class="mn"><b>黑</b><span class="pr">NT$ 8,800</span></span>
+          <span class="md">鋁材陽極染黑，不反光。夜裡燈罩幾乎看不見，只剩桌上那一圈光。</span>
+        </label>
+        <label class="metal">
+          <input type="radio" name="metal" value="alu">
+          <span class="plate"><span class="frame">
+            <span class="off"><img src="img/b-alu-off.webp" alt="拉絲鋁燈罩與燈桿的伏光檯燈" width="660" height="910" loading="lazy"></span>
+            <span class="lit"><span class="w"><img src="img/b-alu-warm.webp" alt="" width="660" height="910" loading="lazy"></span><span class="c"><img src="img/b-alu-neu.webp" alt="" width="660" height="910" loading="lazy"></span></span>
+          </span></span>
+          <span class="mn"><b>拉絲鋁</b><span class="pr">NT$ 8,800</span></span>
+          <span class="md">三種裡最輕，顏色最冷。配白一點的光看書，字的邊緣最利。</span>
+        </label>
+      </fieldset>
+      <div class="order">
+        <div class="sel">
+          <h3><span class="w">伏光檯燈</span> <span class="w" id="metalName" aria-live="polite">黃銅</span></h3>
+          <p class="md" id="metalNote"></p>
+          <p class="price" id="price"></p>
+        </div>
+        <div class="row">
+          <div class="step" role="group" aria-label="數量">
+            <button type="button" data-d="-1" aria-label="減少一盞">−</button><output id="qty">1</output><button type="button" data-d="1" aria-label="增加一盞">+</button>
+          </div>
+          <button class="btn">加入購物袋</button>
+        </div>
+        <p class="note"><span class="w">架上的每一盞都做完、</span><span class="w">點過燈了。</span><span class="w">五個工作天內寄出，</span><span class="w">運費已含。</span></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="sec parts" id="parts">
+    <div class="parts-t">
+      <h2><span class="w">壞了，</span><span class="w">換零件就好</span></h2>
+      <div class="prose">
+        <p>燈是要用很多年的。會耗損的地方都做成可以自己換，一把一字起子就夠，步驟寫在隨燈附的卡片上。</p>
+        <p>燈罩撞凹了，寄回工作室，我們重新上車床整平。</p>
+      </div>
+    </div>
+    <ul class="plist" id="plist">
+      <li><span class="tile" aria-hidden="true">光</span><div><b>光源模組</b><span>LED 9 瓦。轉四分之一圈就能取下。</span></div><span class="pr">NT$ 680</span><button type="button" class="txt" data-part="led" aria-label="光源模組，加入購物袋">加入購物袋</button></li>
+      <li><span class="tile" aria-hidden="true">線</span><div><b>布面電線</b><span>1.8 公尺，亞麻色，含變壓插頭。</span></div><span class="pr">NT$ 520</span><button type="button" class="txt" data-part="cord" aria-label="布面電線，加入購物袋">加入購物袋</button></li>
+      <li><span class="tile" aria-hidden="true">鈕</span><div><b>調光旋鈕</b><span>桿頂轉鬆了、不順了，整顆換掉。金屬帽沿用原來的。</span></div><span class="pr">NT$ 360</span><button type="button" class="txt" data-part="knob" aria-label="調光旋鈕，加入購物袋">加入購物袋</button></li>
+      <li><span class="tile" aria-hidden="true">氈</span><div><b>羊毛氈墊</b><span>石座底下那一圈。磨平了就換。</span></div><span class="pr">NT$ 120</span><button type="button" class="txt" data-part="felt" aria-label="羊毛氈墊，加入購物袋">加入購物袋</button></li>
+    </ul>
+  </section>
+
+  <section class="sec spec" id="spec">
+    <h2>規格</h2>
+    <dl class="table">
+      <div><dt>尺寸</dt><dd><span class="w">高 44 公分，</span><span class="w">燈罩直徑 31 公分，</span><span class="w">底座直徑 17 公分</span></dd></div>
+      <div><dt>重量</dt><dd>4.3 公斤</dd></div>
+      <div><dt>材質</dt><dd><span class="w">黃銅或鋁的燈罩與燈桿，</span><span class="w">洞石底座，</span><span class="w">布面電線</span></dd></div>
+      <div><dt>光源</dt><dd><span class="w">LED 9 瓦，</span><span class="w">800 流明，</span><span class="w">可以自己更換</span></dd></div>
+      <div><dt>亮度</dt><dd><span class="w">轉動桿頂旋鈕，</span><span class="w">從全亮一路調到熄滅</span></dd></div>
+      <div><dt>色溫</dt><dd><span class="w">按住旋鈕再轉，</span><span class="w">2700K 到 5000K</span></dd></div>
+      <div><dt>電源</dt><dd><span class="w">100 到 240 伏特，</span><span class="w">線長 1.8 公尺</span></dd></div>
+      <div><dt>保固</dt><dd><span class="w">兩年。</span><span class="w">過了保固，照樣修</span></dd></div>
+    </dl>
+    <h2>保養</h2>
+    <dl class="table">
+      <div><dt>黃銅</dt><dd><span class="w">乾布擦就好。</span><span class="w">想亮回剛做好的樣子，</span><span class="w">用擦銅油。</span></dd></div>
+      <div><dt>黑與鋁</dt><dd><span class="w">擰乾的濕布。</span><span class="w">不要用菜瓜布，</span><span class="w">會刮掉表面那一層。</span></dd></div>
+      <div><dt>洞石</dt><dd><span class="w">怕酸。</span><span class="w">檸檬、醋、浴廁清潔劑</span><span class="w">都別碰到。</span></dd></div>
+    </dl>
+  </section>
+</div>
+
+<div class="view" data-v="checkout" hidden>
+  <div class="page">
+    <h1 tabindex="-1">結帳</h1>
+    <div class="two">
+      <form id="form" novalidate>
+        <div class="f"><label for="f-name">收件人</label><input id="f-name" name="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div class="f"><label for="f-tel">手機</label><input id="f-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" aria-describedby="e-tel"><p class="err" id="e-tel"></p></div>
+        <div class="f half"><label for="f-city">縣市</label><select id="f-city" name="city" autocomplete="address-level1" aria-describedby="e-city"><option value="">請選擇</option></select><p class="err" id="e-city"></p></div>
+        <div class="f"><label for="f-addr">地址</label><input id="f-addr" name="addr" autocomplete="street-address" aria-describedby="e-addr"><p class="err" id="e-addr"></p></div>
+        <fieldset class="f pay"><legend>付款方式</legend>
+          <label><input type="radio" name="pay" value="cod" checked><span>貨到付款</span></label>
+          <label><input type="radio" name="pay" value="atm"><span>銀行轉帳</span></label>
+        </fieldset>
+        <button class="btn">送出訂單</button>
+      </form>
+      <aside aria-label="訂單內容"><ul class="items" id="sum"></ul><p class="total"><span>合計</span><b id="sumT"></b></p><a class="txt" href="#buy">回去繼續選</a></aside>
+    </div>
+  </div>
+</div>
+
+<div class="view" data-v="done" hidden>
+  <section class="donep">
+    <figure class="print"><div class="plate" id="donePlate"></div><figcaption class="hand" id="doneC"></figcaption></figure>
+    <div class="slip">
+      <h1 tabindex="-1">訂單成立</h1>
+      <p id="doneT"></p>
+      <dl class="table" id="doneD"></dl>
+      <a class="btn" href="#top">回到首頁</a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <p class="hand"><span class="w">每一座石頭底下，</span><span class="w">有做的人用鉛筆寫的批號。</span></p>
+  <p class="fl"><span>伏光工作室</span><a href="#top">回到最上面</a></p>
+</footer>
+
+<dialog id="bag" aria-labelledby="bagH">
+  <div class="sheet">
+    <div class="sheet-h"><h2 id="bagH" tabindex="-1">購物袋</h2><button type="button" class="txt" id="bagX">關閉</button></div>
+    <ul class="items" id="items"></ul>
+    <div class="empty" id="empty"><p>購物袋是空的。</p><button type="button" class="btn" id="goBuy">選一盞</button></div>
+    <div class="sheet-f" id="bagF"><p class="total"><span>合計</span><b id="bagT"></b></p><button type="button" class="btn" id="toPay">結帳</button></div>
+  </div>
+</dialog>
+<p class="vh" role="status" id="live"></p>
+<script src="app.js"></script>
+</body>
+</html>
